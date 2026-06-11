@@ -1,0 +1,15 @@
+import objetos.*
+import personajes.*
+
+program asylum {
+    game.title("Asylum Delirium")
+    game.cellSize(48)
+    game.width(20)
+    game.height(13)
+
+    game.boardGround("inicio.gif")
+    game.addVisual(silla)
+    game.addVisualCharacter(personaje)
+    
+    game.start()
+}
