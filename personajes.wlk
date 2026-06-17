@@ -1,4 +1,4 @@
-object personaje {
-    var property position = game.origin()
-    const property image = "silla.jpeg"
+object principal {
+    var property position = game.center()
+    const property image = "normal.png"
 }

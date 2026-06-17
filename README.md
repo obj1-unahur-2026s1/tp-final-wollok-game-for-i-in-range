@@ -1,10 +1,12 @@
-# Nombre del juego (<- borrar y completar)
+# for-i-in-range
 
 ## Equipo de desarrollo
 
-- Alguien
-- Persona
-- etc.
+- Bernal Alexis
+- Rojas Agostina
+- Varas Abril
+- Vasquez Federico
+- Zajama Aylen
 
 ## Capturas
 
@@ -17,6 +19,6 @@
 
 ## Otros
 
-- Curso/Facultad
-- Versión de wollok
+- Universidad Nacional de Hurlingham
+- 4.2.3
 - Una vez terminado, no tenemos problemas en que el repositorio sea público / queremos manternerlo privado

@@ -3,13 +3,12 @@ import personajes.*
 
 program asylum {
     game.title("Asylum Delirium")
-    game.cellSize(48)
+    game.cellSize(64)
     game.width(20)
     game.height(13)
 
-    game.boardGround("inicio.gif")
-    game.addVisual(silla)
-    game.addVisualCharacter(personaje)
+    game.boardGround("habitacion1.png")
+    game.addVisualCharacter(principal)
     
     game.start()
 }
