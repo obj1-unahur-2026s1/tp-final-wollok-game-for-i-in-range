@@ -1,14 +1,18 @@
+import habitaciones.*
 import objetos.*
-import personajes.*
+import personaje.*
+import pantallas.*
+import juego.*
 
 program asylum {
-    game.title("Asylum Delirium")
     game.cellSize(64)
-    game.width(20)
-    game.height(13)
+    game.width(25)
+    game.height(15)
 
-    game.boardGround("habitacion1.png")
-    game.addVisualCharacter(principal)
-    
+    juego.iniciar()
+    juego.narrarHistoria()
+    juego.empezar()
+
+    game.addVisualCharacter(celda)
     game.start()
 }

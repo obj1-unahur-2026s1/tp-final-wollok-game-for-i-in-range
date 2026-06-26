@@ -1,13 +1,30 @@
-object silla {
-    var property position = game.center()
-    method image() = "silla.jpeg"
+import personaje.*
+class Objeto{
+    const property image
+    var property position 
 }
-object pildora{
 
+class Movible inherits Objeto{
+    method mover(){
+        game.onCollideDo(personaje, {position = game.at(personaje.position() + 1, personaje.position() + 1)})
+    }
 }
-object ventana{
 
+class Guardable inherits Objeto {
+    method guardar(){
+        game.onCollideDo(personaje, {
+            personaje.obtenerObjeto(self)
+            game.removeVisual(self)
+        })
+    }
 }
-object name {
-  
+
+class Contenedor inherits Guardable{
+    var objetoInterior
+    override method guardar() {
+        game.onCollideDo(personaje, {
+            personaje.obtenerObjeto(objetoInterior)
+            game.removeVisual(self)
+        })
+    }
 }
