@@ -1,28 +1,63 @@
 import habitaciones.*
+import wollok.game.*
+
 object personaje {
-    var property position = game.at(1,1)
+    var property position = game.at(6,3)
     const property inventario = []
-    var habitacionActual = pasillo
+    var property habitacionActual = null
     
-    method image() = if(cordura.nivel() < 70) "medio.png" else if(cordura.nivel() < 20) "loco.png" else "normal.png"
-    
-    method puedeCaminar(direccion) = habitacionActual.esTransitable(direccion.celda())
-    method caminarDerecha() {
-        self.position()
-    } 
-    method obtenerObjeto(unObjeto) {
-        inventario.add(unObjeto)
+    method estadoActual() {
+        if(cordura.nivel() < 20) return estadoLoco
+        if(cordura.nivel() < 70) return estadoMedio
+        return estadoSano
     }
-}
-object celda{
-    method text() = position.x().toString() + "," + position.y().toString()
-    var property position = game.at(3,4)
-    method image() = "celda.jpg"
+
+    method image() = self.estadoActual().imagePersonaje()
+    
+    method puedeCaminar(proximaPosicion) = habitacionActual.esTransitable(proximaPosicion)
+
+    method caminarDerecha() { if(self.puedeCaminar(position.right(1))) position = position.right(1) } 
+    method caminarIzquierda() { if(self.puedeCaminar(position.left(1))) position = position.left(1) }
+    method caminarArriba() { if(self.puedeCaminar(position.up(1))) position = position.up(1) }
+    method caminarAbajo() { if(self.puedeCaminar(position.down(1))) position = position.down(1) }
 }
 
+// Cordura del personaje, con el contador
 object cordura {
-	var property nivel = 100
-	
-	method disminuir(cantidad) {nivel -= cantidad}
-	method aumentar(cantidad) {nivel += cantidad}
+    var property nivel = 100
+    method disminuir(cantidad) { nivel -= cantidad }
+}
+
+object textoCordura {
+    var property position = game.at(1, 13)
+    method text() = "CORDURA: " + cordura.nivel()
+    method textColor() = "FFFFFF"
+}
+
+object contadorVisual {
+    var property position = game.at(3, 13) 
+    var animacionAlternada = false
+
+    method alternarAnimacion() { animacionAlternada = not animacionAlternada }
+
+    method image() {
+        const listaImagenes = personaje.estadoActual().imagenes()
+        return if (animacionAlternada) listaImagenes.get(0) else listaImagenes.get(1)
+    }
+}
+
+// Animacion del contador de cordura, lo puse para que cambie segun el personaje
+object estadoSano {
+    method imagePersonaje() = "normal.png"
+    method imagenes() = ["cordura1.png", "cordura2.png"]
+}
+
+object estadoMedio {
+    method imagePersonaje() = "medio.png"
+    method imagenes() = ["cordura3.png", "cordura4.png"]
+}
+
+object estadoLoco {
+    method imagePersonaje() = "loco.png"
+    method imagenes() = ["cordura5.png", "cordura6.png"]
 }

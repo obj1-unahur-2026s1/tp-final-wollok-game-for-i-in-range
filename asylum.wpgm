@@ -10,11 +10,5 @@ program asylum {
     game.height(15)
 
     juego.iniciar()
-    juego.narrarHistoria()
-    juego.empezar()
-
-    game.addVisualCharacter(celda)
-    const tick = game.tick(2000, {cordura.disminuir(1)}, false)
-    tick.start()
     game.start()
 }

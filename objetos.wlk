@@ -1,6 +1,7 @@
 import personaje.*
+
 class Objeto{
-    const property image
+    var property image
     var property position 
 }
 
@@ -21,6 +22,13 @@ class Guardable inherits Objeto {
 
 class Contenedor inherits Guardable{
     var objetoInterior
+    var estadoBrillo = true
+
+    method titilar() {
+        estadoBrillo = !estadoBrillo
+        image = if (estadoBrillo) "brillo.png" else "brillo2.png"
+    }
+
     override method guardar() {
         game.onCollideDo(personaje, {
             personaje.obtenerObjeto(objetoInterior)

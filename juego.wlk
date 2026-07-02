@@ -1,70 +1,59 @@
 import habitaciones.*
 import pantallas.*
 import objetos.*
+import personaje.*
 
 object juego{
-    const imagenesHistoria = [
-        new Historia(imagen="historia2")
-        new Historia(imagen="historia2")
-    ]
-    var historiaActual = 0
-
-    const noticia1 = new Historia(image = "noticia1.png", siguiente = noticia2)
+    const documentacion = new Historia(image = "documentacion.png", siguiente = null)
     const noticia2 = new Historia(image = "noticia2.png", siguiente = documentacion)
-    const documentacion = new Historia(image = "documentacion.ong", siguiente = null)
-    var juegoIniciado = false
-    var visualAct = inicio
+    const noticia1 = new Historia(image = "noticia1.png", siguiente = noticia2)
+    const imagenesHistoria = [noticia1, noticia2, documentacion]
+    var historiaActual = 0
+    var property juegoIniciado = false
 
     method iniciar() {
-        game.cellSize(64)
-        game.width(25)
-        game.height(15)
-
-        juego.iniciar()
-        juego.narrarHistoria()
-        juego.empezar()
-
-        game.addVisualCharacter(celda)
         game.addVisual(inicio)
-
         configuracion.iniciarControles()
-
-        game.start()
     } 
 
     method narrarHistoria(){
-        if (historiaActual < imagenesHistoria.size() - 1){
-            game.removeVisual(imagenesHistoria.get(historiaActual))
-            historiaActual += 1
+        if (historiaActual < imagenesHistoria.size()){
+            if (historiaActual == 0) { game.removeVisual(inicio) } 
+            else { game.removeVisual(imagenesHistoria.get(historiaActual - 1)) }
             game.addVisual(imagenesHistoria.get(historiaActual))
-        }else{
-            //iniciar nivel 1
+            historiaActual += 1
+        } else {
+            game.removeVisual(imagenesHistoria.get(historiaActual - 1))
+            juegoIniciado = true
+            self.empezar()
         }
     }
 
-    const resorte = new Guardable(image = "resorte.png", position = null)
     const dormitorio = new Habitacion(image = "dormitorio.png")
-    const silla = new Movible(image = "silla.png", position = game.at(2,2))
-    const brillo = new Contenedor(image = "brillo.png", position = game.at(13,1), objetoInterior = resorte)
+    
     method empezar(){
-        if (juegoIniciado)
+        if (juegoIniciado) {
+            (2..23).forEach({ x => (2..13).forEach({ y => dormitorio.transitables(game.at(x, y)) }) })
+            personaje.habitacionActual(dormitorio)
+            personaje.position(game.at(6, 3))
+            
             game.addVisual(dormitorio)
-            game.addVisual(silla)
-            game.addVisual(brillo)
+            game.addVisual(personaje)
+            game.addVisual(textoCordura)
+            game.addVisual(contadorVisual)
+
+            game.onTick(2000, "perdidaCordura", { cordura.disminuir(1) })
+            game.onTick(500, "animarContador", { contadorVisual.alternarAnimacion() })
+        }
     }
 }
 
 object configuracion{
     method iniciarControles(){
-        keyboard.enter().onPressDo({juego.narrarHistoria()})
-
-        keyboard.i().onPressDo({ tutorial.mostrarReglas() })
-    }
-}
-
-object tutorial{
-    //POS IMAGE
-    method mostrarReglas(){
-        if (game.hasVisual(self)) game.removeVisual(self) else game.addVisual(self)
+        keyboard.enter().onPressDo({ juego.narrarHistoria() })
+        keyboard.right().onPressDo({ personaje.caminarDerecha() })
+        keyboard.left().onPressDo({ personaje.caminarIzquierda() })
+        keyboard.up().onPressDo({ personaje.caminarArriba() })
+        keyboard.down().onPressDo({ personaje.caminarAbajo() })
     }
 }
