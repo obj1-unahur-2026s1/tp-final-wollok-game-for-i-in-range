@@ -22,17 +22,19 @@ object personaje {
     method caminarIzquierda() { if(self.puedeCaminar(position.left(1))) position = position.left(1) }
     method caminarArriba() { if(self.puedeCaminar(position.up(1))) position = position.up(1) }
     method caminarAbajo() { if(self.puedeCaminar(position.down(1))) position = position.down(1) }
+    
     method obtenerObjeto(unObjecto){inventario.add(unObjecto)}
 }
 
-// Cordura del personaje, con el contador
+// Cordura del personaje
 object cordura {
     var property nivel = 100
-    var gameOverMostrado = false
+    var property gameOverMostrado = false
+    
     method disminuir(cantidad) { 
         nivel -= cantidad 
         if (nivel <=0){
-            nivel = 0
+             nivel = 0
             if (!gameOverMostrado){
                 gameOverMostrado = true
                 self.mostrarGameOver()
@@ -45,6 +47,8 @@ object cordura {
     }
 }
 
+
+// Visuales del juego
 object textoCordura {
     var property position = game.at(1, 13)
     method text() = "CORDURA: " + cordura.nivel()
@@ -63,7 +67,8 @@ object contadorVisual {
     }
 }
 
-// Animacion del contador de cordura, lo puse para que cambie segun el personaje
+
+// Estados de cordura del personaje (junto a las caritas)
 object estadoSano {
     method imagePersonaje() = "normal.png"
     method imagenes() = ["cordura1.png", "cordura2.png"]

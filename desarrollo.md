@@ -10,6 +10,13 @@ Estas pantallas se pasan con el enter.
 - Crear boton de reinicio de nivel/habitacion
 - Boton de volver al inicio (supongo que no se puede guardar el proceso asi que con una advertencia de que no se guarda)
 - Temporizador general para medir la cordura 
+- Se creó el archivo coordenadas.wlk para saber las cordenadas actuales en el juego y guiarse.
+
+# Botones
+- El interactuar con las puertas para ir a otras habitaciones con la "Z"
+- Al presionar R se reinicia la habitacion.
+- Al presionar I se reinicia todo.
+- Al presionar ENTER se reinicia el juego rapido.
 
 # Primera Habitacion 
 - Dormitorio
@@ -18,6 +25,15 @@ Objetos interactuables:
 - Cajonera: Interactuar con ella devuelve un papel el cual cuenta un poco mas de su historia y en la esquina inferior se encuentra una de las Letras codigo para la salida final.
 - Cama: Subir a la cama libera un Resorte de ella el cual se puede utilizar para alcanzar una llave debajo de la rendija que se encuentra en la habitacion.
 
-# Pasillo 
-Lo unico interactuable son las puertas que llevan a las habitaciones y la puerta final que necesita un codigo repartido en noticias de diario que se encuentran a lo largo de las habitaciones.
+# Taller
+- Con la puerta de abajo del dormitorio se llega al Taller.
+
+# Pasillo
+- Con la puerta de arriba del dormitorio se llega al pasillo.
+- Lo unico interactuable son las puertas que llevan a las habitaciones y la puerta final que necesita un codigo repartido en noticias de diario que se encuentran a lo largo de las habitaciones.
 - Cuando se desbloquea una habitacion se puede volver a entrar sin tener que resolver de nuevo el puzzle.
+
+
+
+
+

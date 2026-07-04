@@ -12,3 +12,4 @@ program asylum {
     juego.iniciar()
     game.start()
 }
+
