@@ -16,3 +16,8 @@ object inicio {
 class Boton{
     const property image 
 }
+
+object gameOver {
+    method image() = "gameOver.png"
+    method position() = game.at(0,0)
+}

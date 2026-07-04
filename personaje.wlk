@@ -1,5 +1,7 @@
 import habitaciones.*
 import wollok.game.*
+import juego.*
+import pantallas.*
 
 object personaje {
     var property position = game.at(6,3)
@@ -20,12 +22,27 @@ object personaje {
     method caminarIzquierda() { if(self.puedeCaminar(position.left(1))) position = position.left(1) }
     method caminarArriba() { if(self.puedeCaminar(position.up(1))) position = position.up(1) }
     method caminarAbajo() { if(self.puedeCaminar(position.down(1))) position = position.down(1) }
+    method obtenerObjeto(unObjecto){inventario.add(unObjecto)}
 }
 
 // Cordura del personaje, con el contador
 object cordura {
     var property nivel = 100
-    method disminuir(cantidad) { nivel -= cantidad }
+    var gameOverMostrado = false
+    method disminuir(cantidad) { 
+        nivel -= cantidad 
+        if (nivel <=0){
+            nivel = 0
+            if (!gameOverMostrado){
+                gameOverMostrado = true
+                self.mostrarGameOver()
+            }
+        }    
+    }
+    method mostrarGameOver(){
+        game.removeVisual(personaje)
+        game.addVisual(gameOver)
+    }
 }
 
 object textoCordura {
