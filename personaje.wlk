@@ -7,10 +7,14 @@ object personaje {
     var property position = game.at(6,3)
     const property inventario = []
     var property habitacionActual = null
+    var property carga = null
+
+    method estaCargando() = carga != null
+    method limpiar() {carga = null}
     
     method estadoActual() {
-        if(cordura.nivel() < 20) return estadoLoco
-        if(cordura.nivel() < 70) return estadoMedio
+        if (cordura.nivel() < 20) return estadoLoco
+        if (cordura.nivel() < 70) return estadoMedio
         return estadoSano
     }
 
@@ -18,10 +22,36 @@ object personaje {
     
     method puedeCaminar(proximaPosicion) = habitacionActual.esTransitable(proximaPosicion)
 
-    method caminarDerecha() { if(self.puedeCaminar(position.right(1))) position = position.right(1) } 
-    method caminarIzquierda() { if(self.puedeCaminar(position.left(1))) position = position.left(1) }
-    method caminarArriba() { if(self.puedeCaminar(position.up(1))) position = position.up(1) }
-    method caminarAbajo() { if(self.puedeCaminar(position.down(1))) position = position.down(1) }
+    method actualizarPosicionCarga() {
+        if (self.estaCargando()) {
+            carga.position(position)
+        }
+    } 
+
+    method caminarDerecha() { 
+        if (self.puedeCaminar(position.right(1))) {
+            position = position.right(1)
+            self.actualizarPosicionCarga()
+        }
+    } 
+    method caminarIzquierda() {
+        if (self.puedeCaminar(position.left(1))) {
+            position = position.left(1)
+            self.actualizarPosicionCarga()
+        }
+    }
+    method caminarArriba() {
+        if (self.puedeCaminar(position.up(1))) { 
+            position = position.up(1) 
+            self.actualizarPosicionCarga()
+        }
+    }
+    method caminarAbajo() {
+        if (self.puedeCaminar(position.down(1))) {
+            position = position.down(1) 
+            self.actualizarPosicionCarga()
+        }
+    }
     
     method obtenerObjeto(unObjecto){inventario.add(unObjecto)}
 }

@@ -1,3 +1,5 @@
+import controles.*
+import interactuables.*
 import habitaciones.*
 import pantallas.*
 import objetos.*
@@ -15,8 +17,9 @@ object juego{
 
     method iniciar() {
         game.addVisual(inicio)
-        configuracion.iniciarControles()
-    } 
+        habitaciones.inicializar()
+        controles.iniciarControles()
+    }
 
 // metodo que narra la historia del juego
     method narrarHistoria(){
@@ -35,7 +38,7 @@ object juego{
 // metodo que reinicia el juego completo
     method reiniciarJuegoCompleto() {
         game.clear()
-        configuracion.iniciarControles()
+        controles.iniciarControles()
         
         historiaActual = 0
         juegoIniciado = true
@@ -49,7 +52,9 @@ object juego{
 
 // metodo que reinicia la habitacion actual
     method reiniciarHabitacion() {
-        personaje.position(game.at(6, 3))
+        personaje.habitacionActual().reiniciar()
+        personaje.limpiar()
+        self.cambiarHabitacion(personaje.habitacionActual(), 6, 3)
     }
 
 // metodo que vuelve al inicio del juego
@@ -57,122 +62,57 @@ object juego{
         juegoIniciado = false
         historiaActual = 0
         game.clear()
+        personaje.inventario().clear()
+        cordura.nivel(100)
+        cordura.gameOverMostrado(false)
+        habitaciones.limpiar()
         self.iniciar()
+    }
+
+    method cargarUI() {
+        game.addVisual(textoCordura)
+        game.addVisual(contadorVisual)
+        game.addVisual(textoCoordenadas) 
+    }
+
+    method descargarUI() {
+        game.removeVisual(textoCordura)
+        game.removeVisual(contadorVisual)
+        game.removeVisual(textoCoordenadas)
+    }
+
+    method cargarHabitacion(unaHabitacion, x, y) {
+        personaje.habitacionActual(unaHabitacion)
+        personaje.position(game.at(x, y))
+        game.addVisual(unaHabitacion)
+        game.addVisual(personaje)
+        unaHabitacion.objetos().forEach({o => game.addVisual(o)})
+    }
+
+    method descargarHabitacionActual() {
+        game.removeVisual(personaje.habitacionActual())
+        game.removeVisual(personaje)
+        personaje.habitacionActual().objetos().forEach({o => game.removeVisual(o)})
+    }
+
+    method cambiarHabitacion(unaHabitacion, x, y){
+        self.descargarHabitacionActual()
+        self.cargarHabitacion(unaHabitacion, x, y)
+        self.reiniciarUI()
+    }
+
+    method reiniciarUI() {
+        self.descargarUI()
+        self.cargarUI()
     }
 
     method empezar(){
         if (juegoIniciado) {
             (2..23).forEach({ x => (2..13).forEach({ y => dormitorio.transitables(game.at(x, y)) }) })
-            personaje.habitacionActual(dormitorio)
-            personaje.position(game.at(6, 3))
-            
-            game.addVisual(dormitorio)
-            game.addVisual(personaje)
-            game.addVisual(textoCordura)
-            game.addVisual(contadorVisual)
-            game.addVisual(textoCoordenadas) 
-
+            self.cargarHabitacion(dormitorio, 6, 3)
+            self.cargarUI()
             game.onTick(2000, "perdidaCordura", { cordura.disminuir(1) })
             game.onTick(500, "animarContador", { contadorVisual.alternarAnimacion() })
         }
-    }
-
-// Habitacion Taller
-    method irAlTaller() {
-        game.removeVisual(personaje.habitacionActual())
-        game.removeVisual(personaje)
-        game.removeVisual(textoCordura)
-        game.removeVisual(contadorVisual)
-        game.removeVisual(textoCoordenadas)
-        
-        (2..23).forEach({ x => (2..13).forEach({ y => tallerMantenimiento.transitables(game.at(x, y)) }) })
-        
-        personaje.habitacionActual(tallerMantenimiento)
-        personaje.position(game.at(23, 3)) 
-        
-        game.addVisual(tallerMantenimiento)
-        game.addVisual(personaje)
-        game.addVisual(textoCordura)
-        game.addVisual(contadorVisual)
-        game.addVisual(textoCoordenadas)
-    }
-
-// Habitacion Pasillo
-    method irAlPasillo() {
-        game.removeVisual(personaje.habitacionActual())
-        game.removeVisual(personaje)
-        game.removeVisual(textoCordura)
-        game.removeVisual(contadorVisual)
-        game.removeVisual(textoCoordenadas)
-        
-        (2..23).forEach({ x => (2..13).forEach({ y => pasilloHabitaciones.transitables(game.at(x, y)) }) })
-        
-        personaje.habitacionActual(pasilloHabitaciones)
-        personaje.position(game.at(17, 4)) 
-        
-        game.addVisual(pasilloHabitaciones)
-        game.addVisual(personaje)
-        game.addVisual(textoCordura)
-        game.addVisual(contadorVisual)
-        game.addVisual(textoCoordenadas)
-    }
-
-// metodo que regresa al dormitorio
-    method regresarAlDormitorio(nuevaPosicionX, nuevaPosicionY) {
-        game.removeVisual(personaje.habitacionActual())
-        game.removeVisual(personaje)
-        game.removeVisual(textoCordura)
-        game.removeVisual(contadorVisual)
-        game.removeVisual(textoCoordenadas)
-        
-        personaje.habitacionActual(dormitorio)
-        personaje.position(game.at(nuevaPosicionX, nuevaPosicionY))
-        
-        game.addVisual(dormitorio)
-        game.addVisual(personaje)
-        game.addVisual(textoCordura)
-        game.addVisual(contadorVisual)
-        game.addVisual(textoCoordenadas)
-    }
-}
-
-object configuracion{
-    method iniciarControles(){
-        keyboard.enter().onPressDo({ 
-            if (not juego.juegoIniciado()) {
-                juego.narrarHistoria()
-            } else {
-                juego.reiniciarJuegoCompleto()
-            }
-        })
-        
-        keyboard.right().onPressDo({ personaje.caminarDerecha() })
-        keyboard.left().onPressDo({ personaje.caminarIzquierda() })
-        keyboard.up().onPressDo({ personaje.caminarArriba() })
-        keyboard.down().onPressDo({ personaje.caminarAbajo() })
-        
-        keyboard.r().onPressDo({ juego.reiniciarHabitacion() })
-        keyboard.i().onPressDo({ juego.volverAlInicio() })
-        
-        keyboard.z().onPressDo({
-            if (personaje.habitacionActual().image() == "dormitorio.png") {
-                if (personaje.position().x() == 5 and personaje.position().y() == 2) {
-                    juego.irAlTaller()
-                }
-                else if (personaje.position().x() == 6 and personaje.position().y() == 6) {
-                    juego.irAlPasillo()
-                }
-            }
-            else if (personaje.habitacionActual().image() == "habitacionPRUEBA.png") {
-                if (personaje.position().x() == 23 and personaje.position().y() == 3) {
-                    juego.regresarAlDormitorio(5, 2)
-                }
-            }
-            else if (personaje.habitacionActual().image() == "pasillo.png") {
-                if (personaje.position().x() == 17 and personaje.position().y() == 4) {
-                    juego.regresarAlDormitorio(6, 6)
-                }
-            }
-        })
     }
 }
