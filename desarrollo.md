@@ -35,4 +35,4 @@ Objetos interactuables:
 
 # Habitación de Camillas
 - Una de las puertas del pasillo conduce a la habitación de camillas. En esta sala se encuentran tres camillas desordenadas que el jugador puede mover e ir reubicando por la habitación.
-- El objetivo consiste en colocar cada una de las camillas sobre las baldosas blancas marcadas en el piso, simulando que la sala vuelve a quedar organizada. Para mover una camilla, el jugador debe interactuar con ella utilizando la tecla Z, cargarla y luego dejarla en la posición deseada.
+- El objetivo consiste en colocar cada una de las camillas sobre las baldosas blancas marcadas en el piso, simulando que la sala vuelve a quedar organizada. Para mover una camilla, el jugador debe interactuar con ella utilizando la tecla E, cargarla y luego dejarla en la posición deseada.

@@ -36,6 +36,7 @@ object juego{
 // metodo que reinicia el juego completo
     method reiniciarJuegoCompleto() {
         game.clear()
+        habitaciones.limpiar()
         self.iniciar()
         historia.reiniciar()
         juegoIniciado = false

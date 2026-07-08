@@ -26,6 +26,7 @@ class Habitacion {
 
     method limpiar() {
         objetos.clear()
+        transitables.clear()
     }
 
     method reiniciar() {
@@ -42,7 +43,6 @@ object habitaciones {
     method inicializar() {
         self.crearParDePuertas(dormitorio, 6, 6, tallerMantenimiento, 23, 3)
         self.crearParDePuertas(dormitorio, 5, 2, pasilloHabitaciones, 17, 4)
-        self.crearParDePuertas(pasilloHabitaciones, 15, 7, habitacionCamillas, 4, 10)
         self.crearParDePuertas(pasilloHabitaciones, 15, 7, habitacionCamillas, 4, 10)
         habitaciones.forEach({h => h.inicializar()})
     }
