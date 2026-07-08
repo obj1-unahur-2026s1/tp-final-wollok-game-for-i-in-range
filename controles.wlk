@@ -1,3 +1,4 @@
+import pantallas.*
 import personaje.*
 import juego.*
 
@@ -22,9 +23,31 @@ object controles{
     method iniciarControles(){
         keyboard.enter().onPressDo({ 
             if (not juego.juegoIniciado()) {
-                juego.narrarHistoria()
+                historia.narrarHistoria()
             } else {
-                juego.reiniciarJuegoCompleto()
+                    if(not popUp.estasSeguro()){
+                        game.addVisual(popUp)
+                        popUp.estasSeguro(true)
+                    } else{
+                        popUp.estasSeguro(false)
+                        game.removeVisual(popUp)
+                        juego.reiniciarJuegoCompleto()
+                    }
+            }
+        })
+        keyboard.s().onPressDo({
+            if (game.hasVisual(popUp))
+                game.removeVisual(popUp)
+                popUp.estasSeguro(false)
+        })
+        keyboard.c().onPressDo({
+            if(juego.juegoIniciado()){    
+                if (not game.hasVisual(reglas)){
+                    game.addVisual(reglas)
+                }
+                else{
+                    game.removeVisual(reglas)
+                }
             }
         })
 
@@ -36,7 +59,7 @@ object controles{
         keyboard.r().onPressDo({ juego.reiniciarHabitacion() })
         keyboard.i().onPressDo({ juego.volverAlInicio() })
         
-        keyboard.z().onPressDo({
+        keyboard.e().onPressDo({
             if (personaje.estaCargando()) {
                 personaje.carga(null)
             } else {

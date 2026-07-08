@@ -1,7 +1,3 @@
-import habitaciones.*
-import objetos.*
-import personaje.*
-import pantallas.*
 import juego.*
 
 program asylum {
