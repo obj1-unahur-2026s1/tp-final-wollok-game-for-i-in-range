@@ -26,7 +26,6 @@ class Cargable inherits Interactuable {
     }
 }
 
-<<<<<<< HEAD
 class Guardable inherits Interactuable {
     const property image 
     override method interactuar(){
@@ -41,15 +40,5 @@ class Contenedor inherits Guardable{
     override method interactuar() {
         if (not personaje.inventario().contains(self))
             personaje.obtenerObjeto(objetoInterior)
-=======
-class Camilla inherits Interactuable {
-    var property position
-
-    method image() = "camilla.png"
-
-    override method interactuar() {
-        position = personaje.position()
-        personaje.carga(self)
->>>>>>> 0932a193038cf88367b2a0c7fd1e77a0fd1f88f6
     }
 }
