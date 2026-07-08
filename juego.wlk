@@ -22,7 +22,6 @@ object juego{
         game.addVisual(textoCordura)
         game.addVisual(contadorVisual)
         game.addVisual(textoCoordenadas) 
-        game.addVisual(botones)
     }
     method descargarUI() {
         game.removeVisual(textoCordura)
