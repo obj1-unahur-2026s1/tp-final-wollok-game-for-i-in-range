@@ -37,11 +37,12 @@ class Habitacion {
 }
 
 object habitaciones {
-    const habitaciones = [dormitorio, tallerMantenimiento, pasilloHabitaciones]
+    const habitaciones = [dormitorio, tallerMantenimiento, pasilloHabitaciones, habitacionCamillas]
 
     method inicializar() {
         self.crearParDePuertas(dormitorio, 6, 6, tallerMantenimiento, 23, 3)
         self.crearParDePuertas(dormitorio, 5, 2, pasilloHabitaciones, 17, 4)
+        self.crearParDePuertas(pasilloHabitaciones, 15, 7, habitacionCamillas, 4, 10)
         self.crearParDePuertas(pasilloHabitaciones, 15, 7, habitacionCamillas, 4, 10)
         habitaciones.forEach({h => h.inicializar()})
     }
@@ -88,7 +89,7 @@ object pasilloHabitaciones inherits Habitacion(image = "pasillo.png") {
 }
 object habitacionCamillas inherits Habitacion(image = "habitacionCamillas.png") {
     override method inicializar() {
-                (2..23).forEach({ x =>(2..13).forEach({ 
+            (2..23).forEach({ x =>(2..13).forEach({ 
             y =>if ((y == 6 and x >= 11 and x <= 23) or
             (y == 7 and x >= 4 and x <= 9) or 
             (x == 10 and y >= 10 and y <= 13) or
