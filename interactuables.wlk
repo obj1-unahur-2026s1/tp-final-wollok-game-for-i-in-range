@@ -26,3 +26,14 @@ class Silla inherits Interactuable {
         personaje.carga(self)
     }
 }
+
+class Camilla inherits Interactuable {
+    var property position
+
+    method image() = "camilla.png"
+
+    override method interactuar() {
+        position = personaje.position()
+        personaje.carga(self)
+    }
+}
