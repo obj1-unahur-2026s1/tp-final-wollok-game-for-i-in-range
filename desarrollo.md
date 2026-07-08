@@ -33,7 +33,6 @@ Objetos interactuables:
 - Lo unico interactuable son las puertas que llevan a las habitaciones y la puerta final que necesita un codigo repartido en noticias de diario que se encuentran a lo largo de las habitaciones.
 - Cuando se desbloquea una habitacion se puede volver a entrar sin tener que resolver de nuevo el puzzle.
 
-
-
-
-
+# Habitación de Camillas
+- Una de las puertas del pasillo conduce a la habitación de camillas. En esta sala se encuentran tres camillas desordenadas que el jugador puede mover e ir reubicando por la habitación.
+- El objetivo consiste en colocar cada una de las camillas sobre las baldosas blancas marcadas en el piso, simulando que la sala vuelve a quedar organizada. Para mover una camilla, el jugador debe interactuar con ella utilizando la tecla Z, cargarla y luego dejarla en la posición deseada.
