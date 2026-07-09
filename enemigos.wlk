@@ -6,7 +6,9 @@ class Enemigo {
     const property imageNormal
     const property imageEspaldas
     const property habitacion
+    const property eje = "vertical"
     var property subiendo = true
+    var estabaCerca = false
 
     method image() {
         if (subiendo) {
@@ -24,12 +26,39 @@ class Enemigo {
 
     method mover() {
 
-        const proximaPosicion = if (subiendo) position.up(1) else position.down(1)
+        const proximaPosicion = self.proximaPosicion()
 
         if (habitacion.esTransitable(proximaPosicion)) {
             position = proximaPosicion
         } else {
             subiendo = not subiendo
+        }
+    }
+
+    method proximaPosicion() {
+        if (eje == "horizontal") {
+            if (subiendo) return position.right(1) else return position.left(1)
+        } else {
+            if (subiendo) return position.up(1) else return position.down(1)
+        }
+    }
+
+    method tocaAlPersonaje() {
+        const px = personaje.position().x()
+        const py = personaje.position().y()
+        return (px == position.x() and py == position.y()) or
+               (px == position.x() + 1 and py == position.y())
+    }
+
+    method chequearColision() {
+        if (habitacion == personaje.habitacionActual()) {
+            const tocando = self.tocaAlPersonaje()
+            if (tocando and not estabaCerca) {
+                self.tocar()
+            }
+            estabaCerca = tocando
+        } else {
+            estabaCerca = false
         }
     }
 }
@@ -51,8 +80,19 @@ class Enemigo {
 
         method contiene(unElemento) = enemigos.contains(unElemento)
 
+        method quitar(unEnemigo) {
+            enemigos.remove(unEnemigo)
+            if (turno >= enemigos.size()) {
+                turno = 0
+            }
+        }
+
         method moverUno() {
             if (enemigos.size() > 0) {
+
+                if (turno >= enemigos.size()) {
+                    turno = 0
+                }
 
                 enemigos.get(turno).mover()
 
@@ -62,5 +102,7 @@ class Enemigo {
                     turno = 0
                 }
             }
+
+            enemigos.forEach({e => e.chequearColision()})
         }
     }

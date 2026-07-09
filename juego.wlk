@@ -11,6 +11,7 @@ import enemigos.*
 object juego{
 
     var property juegoIniciado = false
+    var ticksConfigurados = false
 
 
     method iniciar() {
@@ -28,19 +29,17 @@ object juego{
 
             self.cargarUI()
 
-            game.onTick(2000, "cordura", {
-                cordura.disminuir(1)
-            })
+            if (not ticksConfigurados) {
+                ticksConfigurados = true
 
-            game.onTick(200, "enemigos", {
-                enemigos.moverUno()
-            })
+                game.onTick(2000, "cordura", {
+                    cordura.disminuir(1)
+                })
 
-            game.onCollideDo(personaje, {elemento =>
-                if (enemigos.contiene(elemento)) {
-                    elemento.tocar()
-                }
-            })
+                game.onTick(200, "enemigos", {
+                    enemigos.moverUno()
+                })
+            }
         }
     }
 
@@ -96,6 +95,8 @@ object juego{
         habitaciones.limpiar()
 
         personaje.limpiar()
+
+        cordura.reiniciar()
 
         historia.reiniciar()
 

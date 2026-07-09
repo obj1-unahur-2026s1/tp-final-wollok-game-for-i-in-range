@@ -33,6 +33,7 @@ Objetos interactuables:
 - Con la puerta de arriba del dormitorio se llega al Taller.
 - Se agregaron enemigos al taller, van de arriba a abajo.
 - Se puso un item pocion para que al tomarla nos recargue en su totalidad la cordura.
+- Tiene una llave tambien.
 
 # Pasillo
 - Con la puerta de abajo del dormitorio se llega al pasillo.
@@ -42,3 +43,10 @@ Objetos interactuables:
 # Habitación de Camillas
 - Una de las puertas del pasillo conduce a la habitación de camillas. En esta sala se encuentran tres camillas desordenadas que el jugador puede mover e ir reubicando por la habitación.
 - El objetivo consiste en colocar cada una de las camillas sobre las baldosas blancas marcadas en el piso, simulando que la sala vuelve a quedar organizada. Para mover una camilla, el jugador debe interactuar con ella utilizando la tecla E, cargarla y luego dejarla en la posición deseada.
+
+# Habitación de Archivos
+- Una vez se entra se puede mover un cajon que tiene una nota debajo, con la que se puede interectuar.
+- Es un puzzle donde al interactuar con la nota te dice el orden de las palancas.
+- Son 4 niveles y van apareciendo enemigos pasando cada nivel
+- Al completar el nivel 2 el cajon soltara una pocion de cordura para recargar la cordura.
+- Al completarlo te da una llave.

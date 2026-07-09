@@ -42,6 +42,28 @@ object inventario {
     }
 }
 object inicio inherits Pantalla(image = "inicio.gif"){}
-object popUp inherits Pantalla(image = "popUp.png"){}
+object popUp inherits Pantalla(image = "popUp.png"){
+    var property estasSeguro = false
+}
 object reglas inherits Pantalla(image = "controles.png"){}
 object gameOver inherits Pantalla(image = "gameOver.png"){}
+object papelDeCercaVisual inherits Pantalla(image = "papelDeCerca.png"){}
+object oscurecedorVisual inherits Pantalla(image = "oscurecedor.png"){}
+object textoOrdenPalancas {
+    var property orden = []
+    method position() = game.at(11, 7)
+    method text() {
+        var resultado = "ORDEN DE LAS PALANCAS: "
+        var primero = true
+        orden.forEach({n =>
+            if (primero) {
+                resultado = resultado + n.toString()
+                primero = false
+            } else {
+                resultado = resultado + ", " + n.toString()
+            }
+        })
+        return resultado
+    }
+    method textColor() = "FFFFFF"
+}

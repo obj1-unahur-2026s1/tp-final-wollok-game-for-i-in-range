@@ -28,14 +28,23 @@ object personaje {
             ranura1 = unObjeto
             unObjeto.guardarEnRanura(1)
             self.traerAlFrente(unObjeto)
+            self.sacarDeSala(unObjeto)
         } else if (ranura2 == null) {
             ranura2 = unObjeto
             unObjeto.guardarEnRanura(2)
             self.traerAlFrente(unObjeto)
+            self.sacarDeSala(unObjeto)
         } else if (ranura3 == null) {
             ranura3 = unObjeto
             unObjeto.guardarEnRanura(3)
             self.traerAlFrente(unObjeto)
+            self.sacarDeSala(unObjeto)
+        }
+    }
+
+    method sacarDeSala(unObjeto) {
+        if (habitacionActual != null) {
+            habitacionActual.quitarObjeto(unObjeto)
         }
     }
 

@@ -19,6 +19,12 @@ class Habitacion {
         objetos.add(unObjeto)
     }
 
+    method quitarObjeto(unObjeto) {
+        if (objetos.contains(unObjeto)) {
+            objetos.remove(unObjeto)
+        }
+    }
+
     method puertas(unaPuerta) {
         puertas.add(unaPuerta)
     }
@@ -33,6 +39,10 @@ class Habitacion {
         transitables.clear()
     }
 
+    method verificarCamillas() {}
+
+    method registrarNota(unaNota) {}
+
     method reiniciar() {
         objetos.clear()
         transitables.clear()
@@ -43,12 +53,14 @@ class Habitacion {
 }
 
 object habitaciones {
-    const habitaciones = [dormitorio, tallerMantenimiento, pasilloHabitaciones, habitacionCamillas]
+    const habitaciones = [dormitorio, tallerMantenimiento, pasilloHabitaciones, habitacionCamillas, archivoDelDirector]
 
     method inicializar() {
         self.crearParDePuertas(dormitorio, 6, 6, tallerMantenimiento, 22, 4)
         self.crearParDePuertas(dormitorio, 5, 2, pasilloHabitaciones, 17, 4)
         self.crearParDePuertas(pasilloHabitaciones, 15, 7, habitacionCamillas, 4, 10)
+        self.crearParDePuertas(pasilloHabitaciones, 10, 9, archivoDelDirector, 20, 9)
+        self.crearParDePuertas(pasilloHabitaciones, 12, 9, archivoDelDirector, 20, 9)
         habitaciones.forEach({h => h.inicializar()})
     }
 
@@ -61,6 +73,19 @@ object habitaciones {
         const puerta = new Puerta(habitacion = unaHabitacion, position = game.at(x, y))
         unaHabitacion.puertas(puerta)
         return puerta
+    }
+
+    method crearPuertaBloqueada(unaHabitacion, x, y, habitacionQueDesbloquea) {
+        const puerta = new PuertaBloqueada(habitacion = unaHabitacion, position = game.at(x, y), habitacionQueDesbloquea = habitacionQueDesbloquea)
+        unaHabitacion.puertas(puerta)
+        return puerta
+    }
+
+    method crearParDePuertasBloqueada(unaHabitacion1, x1, y1, unaHabitacion2, x2, y2, habitacionQueDesbloquea) {
+        const puerta1 = self.crearPuertaBloqueada(unaHabitacion1, x1, y1, habitacionQueDesbloquea)
+        const puerta2 = self.crearPuertaBloqueada(unaHabitacion2, x2, y2, habitacionQueDesbloquea)
+        puerta1.otraPuerta(puerta2)
+        puerta2.otraPuerta(puerta1)
     }
 
     method crearParDePuertas(unaHabitacion1, x1, y1, unaHabitacion2, x2, y2) {
@@ -148,11 +173,16 @@ object tallerMantenimiento inherits Habitacion(image = "taller.png") {
             position = game.at(3, 8)
         )
 
+        const llave = new Llave(
+            image = "llave.png",
+            position = game.at(3, 4)
+        )
 
         self.objetos(enemigo1)
         self.objetos(enemigo2)
         self.objetos(enemigo3)
         self.objetos(pocion)
+        self.objetos(llave)
 
 
         enemigos.agregar(enemigo1)
@@ -192,7 +222,7 @@ object habitacionCamillas inherits Habitacion(image = "habitacionCamillas.png") 
     
     var property puzzleResuelto = false
 
-    method verificarCamillas(){
+    override method verificarCamillas(){
         if (puzzleResuelto) {
             return null
         }
@@ -236,5 +266,191 @@ object habitacionCamillas inherits Habitacion(image = "habitacionCamillas.png") 
                 )
             )
         })
+    }
+}
+
+object archivoDelDirector inherits Habitacion(image = "habitacionArchivo.png") {
+
+    var ronda = 1
+    var progreso = 0
+    var ordenCorrecto = []
+    var property puzzleResuelto = false
+    const palancas = []
+    const enemigosPropios = []
+    const notasPropias = []
+
+    override method inicializar() {
+
+        (2..22).forEach({ x => (2..12).forEach({ y =>
+
+            const esEscritorio = x >= 10 and x <= 14 and y >= 5 and y <= 7
+            const esParedConHueco = y == 10 and not (x >= 9 and x <= 14)
+
+            if (not esEscritorio and not esParedConHueco) {
+                self.transitables(game.at(x,y))
+            }
+
+        })})
+
+        ronda = 1
+        progreso = 0
+        puzzleResuelto = false
+        palancas.clear()
+        enemigosPropios.clear()
+        notasPropias.clear()
+
+        const palanca1 = new Palanca(numero = 2, position = game.at(16, 7), puzzle = self)
+        const palanca2 = new Palanca(numero = 4, position = game.at(16, 5), puzzle = self)
+        const palanca3 = new Palanca(numero = 3, position = game.at(8, 5), puzzle = self)
+        const palanca4 = new Palanca(numero = 1, position = game.at(8, 7), puzzle = self)
+
+        palancas.add(palanca1)
+        palancas.add(palanca2)
+        palancas.add(palanca3)
+        palancas.add(palanca4)
+
+        self.objetos(palanca1)
+        self.objetos(palanca2)
+        self.objetos(palanca3)
+        self.objetos(palanca4)
+
+        ordenCorrecto = self.ordenAlAzar()
+
+        const notaInicial = new Nota(orden = ordenCorrecto, position = game.at(5, 8))
+        notasPropias.add(notaInicial)
+
+        const cajon = new CargableRevelador(
+            image = "cajonCerrado.png",
+            position = game.at(5, 8),
+            notaEscondida = notaInicial
+        )
+
+        self.objetos(cajon)
+    }
+
+    method ordenAlAzar() {
+        const disponibles = [1, 2, 3, 4]
+        const resultado = []
+        self.completarOrden(disponibles, resultado)
+        return resultado
+    }
+
+    method completarOrden(disponibles, resultado) {
+        if (not disponibles.isEmpty()) {
+            const elegido = disponibles.anyOne()
+            resultado.add(elegido)
+            disponibles.remove(elegido)
+            self.completarOrden(disponibles, resultado)
+        }
+    }
+
+    method activarPalanca(unaPalanca) {
+        if (unaPalanca.numero() == ordenCorrecto.get(progreso)) {
+            unaPalanca.activar()
+            progreso = progreso + 1
+            if (progreso == ordenCorrecto.size()) {
+                self.completarRonda()
+            }
+        } else {
+            self.reiniciarPalancas()
+        }
+    }
+
+    method reiniciarPalancas() {
+        progreso = 0
+        palancas.forEach({p => p.desactivar()})
+    }
+
+    method completarRonda() {
+        self.reiniciarPalancas()
+
+        if (ronda == 1) {
+            self.aparecerEnemigoEn(game.at(12, 4))
+            ronda = 2
+            ordenCorrecto = self.ordenAlAzar()
+            self.agregarNotaAleatoria()
+        } else if (ronda == 2) {
+            self.aparecerEnemigoEn(game.at(5, 6))
+            self.soltarPocionDelCajon()
+            ronda = 3
+            ordenCorrecto = self.ordenAlAzar()
+            self.agregarNotaAleatoria()
+        } else if (ronda == 3) {
+            self.aparecerEnemigoEn(game.at(19, 6))
+            ronda = 4
+            ordenCorrecto = self.ordenAlAzar()
+            self.agregarNotaAleatoria()
+        } else {
+            self.aparecerEnemigoEn(game.at(12, 9))
+            self.abrirRecompensaFinal()
+        }
+    }
+
+    method soltarPocionDelCajon() {
+        const posicionesValidas = transitables.filter({ c =>
+            c.x() >= 2 and c.x() <= 22 and c.y() >= 2 and c.y() <= 9 and self.celdaLibre(c)
+        })
+        const posicion = posicionesValidas.anyOne()
+
+        const pocion = new PocionDeCordura(
+            image = "pocionDeCordura.png",
+            position = posicion
+        )
+        self.objetos(pocion)
+        game.addVisual(pocion)
+    }
+
+    method celdaLibre(unaCelda) {
+        return not self.objetos().any({ o => o.position() == unaCelda })
+    }
+
+    method agregarNotaAleatoria() {
+        const posicionesValidas = transitables.filter({ c =>
+            c.x() >= 2 and c.x() <= 22 and c.y() >= 2 and c.y() <= 9 and self.celdaLibre(c)
+        })
+        const posicion = posicionesValidas.anyOne()
+        const nota = new Nota(orden = ordenCorrecto, position = posicion)
+        notasPropias.add(nota)
+        self.objetos(nota)
+        game.addVisual(nota)
+    }
+
+    method aparecerEnemigoEn(unaPosicion) {
+        const enemigo = new Enemigo(
+            position = unaPosicion,
+            imageNormal = "enemigo1.png",
+            imageEspaldas = "enemigo1DeEspaldas.png",
+            habitacion = self,
+            eje = "horizontal",
+            subiendo = false
+        )
+        self.objetos(enemigo)
+        game.addVisual(enemigo)
+        enemigos.agregar(enemigo)
+        enemigosPropios.add(enemigo)
+    }
+
+    method abrirRecompensaFinal() {
+        puzzleResuelto = true
+
+        enemigosPropios.forEach({e =>
+            game.removeVisual(e)
+            self.quitarObjeto(e)
+            enemigos.quitar(e)
+        })
+        enemigosPropios.clear()
+
+        notasPropias.forEach({n =>
+            game.removeVisual(n)
+            self.quitarObjeto(n)
+        })
+        notasPropias.clear()
+
+        const llave = new Llave(
+            image = "llave.png",
+            position = game.at(12, 2)
+        )
+        self.objetos(llave)
+        game.addVisual(llave)
     }
 }

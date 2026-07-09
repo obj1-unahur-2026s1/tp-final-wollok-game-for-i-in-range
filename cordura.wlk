@@ -20,6 +20,10 @@ object cordura {
             nivel = 100
         }
     }
+    method reiniciar() {
+        nivel = 100
+        gameOverMostrado = false
+    }
     method mostrarGameOver(){
         game.removeVisual(personaje)
         game.addVisual(gameOver)
