@@ -28,7 +28,7 @@ object controles {
     }
 
     method iniciarControles() {
-        
+
         keyboard.enter().onPressDo({ 
             if (not juego.juegoIniciado()) {
                 historia.narrarHistoria()
@@ -65,7 +65,11 @@ object controles {
         keyboard.left().onPressDo({ personaje.caminarIzquierda() })
         keyboard.up().onPressDo({ personaje.caminarArriba() })
         keyboard.down().onPressDo({ personaje.caminarAbajo() })
-        
+
+        keyboard.num1().onPressDo({ personaje.usarRanura(1) })
+        keyboard.num2().onPressDo({ personaje.usarRanura(2) })
+        keyboard.num3().onPressDo({ personaje.usarRanura(3) })
+
         keyboard.r().onPressDo({ 
             if (personaje.habitacionActual() != null) {
                 juego.reiniciarHabitacion()
@@ -73,7 +77,7 @@ object controles {
         })
 
         keyboard.i().onPressDo({ juego.volverAlInicio() })
-        
+
         keyboard.e().onPressDo({
             if (personaje.estaCargando()) {
                 personaje.carga(null)

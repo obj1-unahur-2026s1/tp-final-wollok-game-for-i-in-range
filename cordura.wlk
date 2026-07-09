@@ -14,6 +14,12 @@ object cordura {
             }
         }    
     }
+    method aumentar(cantidad) {
+        nivel += cantidad
+        if (nivel > 100) {
+            nivel = 100
+        }
+    }
     method mostrarGameOver(){
         game.removeVisual(personaje)
         game.addVisual(gameOver)

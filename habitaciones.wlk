@@ -33,7 +33,8 @@ class Habitacion {
     }
 
     method reiniciar() {
-        self.limpiar()
+        objetos.clear()
+        transitables.clear()
         self.inicializar()
     }
 
@@ -141,10 +142,16 @@ object tallerMantenimiento inherits Habitacion(image = "taller.png") {
             habitacion = self
         )
 
+        const pocion = new PocionDeCordura(
+            image = "pocionDeCordura.png",
+            position = game.at(3, 8)
+        )
+
 
         self.objetos(enemigo1)
         self.objetos(enemigo2)
         self.objetos(enemigo3)
+        self.objetos(pocion)
 
 
         enemigos.agregar(enemigo1)
@@ -156,7 +163,27 @@ object tallerMantenimiento inherits Habitacion(image = "taller.png") {
 object pasilloHabitaciones inherits Habitacion(image = "pasillo.png") {
 
     override method inicializar() {
-        (5..18).forEach({ x => (2..10).forEach({ y => self.transitables(game.at(x,y)) }) })
+
+        const colisiones = [
+            game.at(5,3), game.at(6,4), game.at(7,5), game.at(8,5), game.at(8,6),
+            game.at(8,7), game.at(9,8), game.at(9,9), game.at(10,10),
+            game.at(15,10), game.at(15,9), game.at(16,8), game.at(16,7),
+            game.at(17,6), game.at(18,5), game.at(18,4)
+        ]
+
+        (5..18).forEach({ x => (2..10).forEach({ y =>
+
+            if (colisiones.contains(game.at(x,y))) {
+
+                null
+
+            } else {
+
+                self.transitables(game.at(x,y))
+
+            }
+
+        })})
     }
 }
 

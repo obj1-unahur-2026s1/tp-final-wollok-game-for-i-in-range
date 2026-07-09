@@ -31,7 +31,6 @@ class Enemigo {
         } else {
             subiendo = not subiendo
         }
-
     }
 }
 
@@ -49,6 +48,8 @@ class Enemigo {
             enemigos.clear()
             turno = 0
         }
+
+        method contiene(unElemento) = enemigos.contains(unElemento)
 
         method moverUno() {
             if (enemigos.size() > 0) {

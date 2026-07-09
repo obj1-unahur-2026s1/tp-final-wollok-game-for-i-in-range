@@ -1,5 +1,7 @@
 import juego.*
 import personaje.*
+import pantallas.*
+import cordura.*
 
 class Interactuable {
     var property position
@@ -37,12 +39,27 @@ class Cargable inherits Interactuable {
 
 class Guardable inherits Interactuable {
 
-    const property image 
+    const property image
+    var ranura = null
+
+    override method position() {
+        if (ranura == null) {
+            return super()
+        } else {
+            return inventario.posicionRanura(ranura)
+        }
+    }
 
     override method interactuar() {
         if (not personaje.inventario().contains(self))
             personaje.obtenerObjeto(self)
     }
+
+    method guardarEnRanura(unaRanura) { ranura = unaRanura }
+
+    method sacarDeInventario() { ranura = null }
+
+    method usar() {}
 }
 
 
@@ -53,5 +70,13 @@ class Contenedor inherits Guardable {
     override method interactuar() {
         if (not personaje.inventario().contains(self))
             personaje.obtenerObjeto(objetoInterior)
+    }
+}
+
+
+class PocionDeCordura inherits Guardable {
+
+    override method usar() {
+        cordura.aumentar(100)
     }
 }

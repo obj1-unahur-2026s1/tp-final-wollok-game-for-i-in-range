@@ -37,11 +37,9 @@ object juego{
             })
 
             game.onCollideDo(personaje, {elemento =>
-
-                if (elemento.respondsTo("esEnemigo") and elemento.esEnemigo()) {
+                if (enemigos.contiene(elemento)) {
                     elemento.tocar()
                 }
-
             })
         }
     }
@@ -55,6 +53,13 @@ object juego{
         game.addVisual(textoCoordenadas)
         game.addVisual(botones)
         game.addVisual(inventario)
+
+        personaje.inventario().forEach({item =>
+            if (item != null) {
+                game.removeVisual(item)
+                game.addVisual(item)
+            }
+        })
 
     }
 
@@ -85,6 +90,8 @@ object juego{
         game.clear()
 
         habitaciones.limpiar()
+
+        personaje.limpiar()
 
         historia.reiniciar()
 
@@ -149,9 +156,7 @@ object juego{
 // metodo que vuelve al menu
     method volverAlInicio() {
 
-        game.addVisual(inicio)
-
-        self.pausar()
+        self.reiniciarJuegoCompleto()
 
     }
 

@@ -11,6 +11,7 @@ Estas pantallas se pasan con el enter.
 - Boton de volver al inicio (supongo que no se puede guardar el proceso asi que con una advertencia de que no se guarda)
 - Temporizador general para medir la cordura 
 - Se creó el archivo coordenadas.wlk para saber las cordenadas actuales en el juego y guiarse.
+- Cuando se agarra un item se pone en el inventario (No se como hacer que queden bien posicionado, de ultima movemos el inventario un poco)
 
 # Botones
 - El interactuar con las puertas para ir a otras habitaciones con la E
@@ -18,6 +19,8 @@ Estas pantallas se pasan con el enter.
 - Al presionar I se reinicia todo.
 - Al presionar ENTER se reinicia el juego rapido.
 - Al presionar C se llega a la lista de controles.
+- Al presionar 1, 2, o 3 se usa el objeto de la posicion correspondiente, de arriba siendo el 1, hasta abajo, con el 3.
+
 
 # Primera Habitacion 
 - Dormitorio
@@ -28,6 +31,8 @@ Objetos interactuables:
 
 # Taller
 - Con la puerta de arriba del dormitorio se llega al Taller.
+- Se agregaron enemigos al taller, van de arriba a abajo.
+- Se puso un item pocion para que al tomarla nos recargue en su totalidad la cordura.
 
 # Pasillo
 - Con la puerta de abajo del dormitorio se llega al pasillo.
