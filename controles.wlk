@@ -81,6 +81,7 @@ object controles {
         keyboard.e().onPressDo({
             if (personaje.estaCargando()) {
                 personaje.carga(null)
+                personaje.habitacionActual().verificarCamillas()
             } else {
                 self.interactuarCerca()
             }

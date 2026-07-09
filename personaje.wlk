@@ -7,6 +7,7 @@ object personaje {
     var property ranura3 = null
     var property habitacionActual = null
     var property carga = null
+    var property llaves = 0
 
     method image() = self.estadoActual().imagePersonaje()
     method puedeCaminar(proximaPosicion) {
@@ -101,4 +102,7 @@ object personaje {
             carga.position(position)
         }
     } 
+    method sumarLlave(){
+        llaves +=1
+    }
 }

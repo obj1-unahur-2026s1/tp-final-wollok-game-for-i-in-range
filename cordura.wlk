@@ -37,6 +37,16 @@ object contadorVisual {
     var property position = game.at(3, 13)
     method image() = personaje.estadoActual().imagenVisual()
 }
+object iconoLlave {
+    var property position = game.at(6,13)
+    method image() = "llave.png"
+}
+
+object textoLlaves {
+    var property position = game.at(8,13)
+    method text() = "x " + personaje.llaves()
+    method textColor() = "FFFFFF"
+}
 // Estados de cordura del personaje (junto a las caritas)
 object estadoSano {
     method imagePersonaje() = "normal.png"

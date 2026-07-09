@@ -1,3 +1,4 @@
+import pantallas.*
 import personaje.*
 import interactuables.*
 import enemigos.*
@@ -188,16 +189,33 @@ object pasilloHabitaciones inherits Habitacion(image = "pasillo.png") {
 }
 
 object habitacionCamillas inherits Habitacion(image = "habitacionCamillas.png") {
+    
+    var property puzzleResuelto = false
+
+    method verificarCamillas(){
+        if (puzzleResuelto) {
+            return null
+        }
+        const camilla1 = self.objetos().any({ o => o.position().x() == 8 and o.position().y() == 3 })
+        const camilla2 = self.objetos().any({ o => o.position().x() == 14 and o.position().y() == 7 })
+        const camilla3 = self.objetos().any({ o => o.position().x() == 7 and o.position().y() == 9 })
+
+        if (camilla1 and camilla2 and camilla3) {
+            puzzleResuelto = true
+            personaje.sumarLlave()
+        }
+         return null
+    }
 
     override method inicializar() {
 
         (2..23).forEach({ x => (2..13).forEach({ y =>
 
             if ((y == 6 and x >= 11 and x <= 23) or
+                (x == 10 and y == 6) or
                 (y == 7 and x >= 4 and x <= 9) or 
                 (x == 10 and y >= 10 and y <= 13) or
-                (x == 11 and (y == 9 or y == 10)) or
-                (x == 10 and y >= 12 and y <= 13)) {
+                (x == 11 and (y == 9 or y == 10)) ){
 
                 null
 

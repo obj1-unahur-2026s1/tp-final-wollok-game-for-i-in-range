@@ -53,6 +53,8 @@ object juego{
         game.addVisual(textoCoordenadas)
         game.addVisual(botones)
         game.addVisual(inventario)
+        game.addVisual(iconoLlave)
+        game.addVisual(textoLlaves)
 
         personaje.inventario().forEach({item =>
             if (item != null) {
@@ -71,6 +73,8 @@ object juego{
         game.removeVisual(textoCoordenadas)
         game.removeVisual(botones)
         game.removeVisual(inventario)
+        game.removeVisual(iconoLlave)
+        game.removeVisual(textoLlaves)
 
     }
 
