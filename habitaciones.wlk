@@ -1,5 +1,6 @@
 import personaje.*
 import interactuables.*
+import enemigos.*
 
 // clase habitacion
 class Habitacion {
@@ -13,14 +14,24 @@ class Habitacion {
     method position() = game.origin()
     method posicionPJ() = puertas.first().position()
     
-    method objetos(unObjeto) { objetos.add(unObjeto) }
-    method puertas(unaPuerta) { puertas.add(unaPuerta) }
-    method transitables(unaCelda) { transitables.add(unaCelda) }
+    method objetos(unObjeto) {
+        objetos.add(unObjeto)
+    }
+
+    method puertas(unaPuerta) {
+        puertas.add(unaPuerta)
+    }
+    
+    method transitables(unaCelda) {
+        transitables.add(unaCelda)
+    }
 
     method limpiar() {
         objetos.clear()
+        puertas.clear()
         transitables.clear()
     }
+
     method reiniciar() {
         self.limpiar()
         self.inicializar()
@@ -39,7 +50,10 @@ object habitaciones {
         habitaciones.forEach({h => h.inicializar()})
     }
 
-    method limpiar() {habitaciones.forEach({h => h.limpiar()})}
+    method limpiar() {
+        habitaciones.forEach({h => h.limpiar()})
+        enemigos.limpiar()
+    }
 
     method crearPuerta(unaHabitacion, x, y) {
         const puerta = new Puerta(habitacion = unaHabitacion, position = game.at(x, y))
@@ -57,44 +71,125 @@ object habitaciones {
     method cargar(unaHabitacion, posicion) {
         personaje.habitacionActual(unaHabitacion)
         personaje.position(posicion)
+
         game.addVisual(unaHabitacion)
+
+        unaHabitacion.puertas().forEach({p => game.addVisual(p)})
         unaHabitacion.objetos().forEach({o => game.addVisual(o)})
+
         game.addVisual(personaje)
     }
 }
+
 object dormitorio inherits Habitacion(image = "dormitorio.png") {
-    override method posicionPJ() = game.at(7, 5)
+
+    override method posicionPJ() = game.at(7,5)
+
     override method inicializar() {
-        (4..18).forEach({ x => (1 ..11).forEach({ y => self.transitables(game.at(x, y)) }) })
-        const silla = new Cargable(image = "silla.png", position = game.at(10, 10))
+        (4..18).forEach({ x => (1..11).forEach({ y => self.transitables(game.at(x,y)) }) })
+
+        const silla = new Cargable(
+            image = "silla.png",
+            position = game.at(10,10)
+        )
+
         self.objetos(silla)
     }
 }
+
 object tallerMantenimiento inherits Habitacion(image = "taller.png") {
+
     override method inicializar() {
-        (1..25).forEach({ x => (1 ..15).forEach({ y => self.transitables(game.at(x, y)) }) })
+
+        enemigos.limpiar()
+
+        (1..25).forEach({ x => (1..15).forEach({ y =>
+
+            const esPared =
+                x == 2 or
+                x == 23 or
+                y == 9 or
+                (y == 3 and x != 21 and x != 22) or
+                (x == 20 and (y == 6 or y == 5 or y == 4)) or
+                (x == 21 and y == 1) or
+                (x == 22 and y == 1)
+
+            if (not esPared) {
+                self.transitables(game.at(x,y))
+            }
+
+        })})
+
+        const enemigo1 = new Enemigo(
+            position = game.at(13,5),
+            imageNormal = "enemigo1.png",
+            imageEspaldas = "enemigo1DeEspaldas.png",
+            habitacion = self
+        )
+
+        const enemigo2 = new Enemigo(
+            position = game.at(10,5),
+            imageNormal = "enemigo1.png",
+            imageEspaldas = "enemigo1DeEspaldas.png",
+            habitacion = self
+        )
+
+        const enemigo3 = new Enemigo(
+            position = game.at(7,5),
+            imageNormal = "enemigo1.png",
+            imageEspaldas = "enemigo1DeEspaldas.png",
+            habitacion = self
+        )
+
+
+        self.objetos(enemigo1)
+        self.objetos(enemigo2)
+        self.objetos(enemigo3)
+
+
+        enemigos.agregar(enemigo1)
+        enemigos.agregar(enemigo2)
+        enemigos.agregar(enemigo3)
     }
 }
+
 object pasilloHabitaciones inherits Habitacion(image = "pasillo.png") {
+
     override method inicializar() {
-        (5..18).forEach({ x => (2 ..10).forEach({ y => self.transitables(game.at(x, y)) }) })
+        (5..18).forEach({ x => (2..10).forEach({ y => self.transitables(game.at(x,y)) }) })
     }
 }
+
 object habitacionCamillas inherits Habitacion(image = "habitacionCamillas.png") {
+
     override method inicializar() {
-            (2..23).forEach({ x =>(2..13).forEach({ 
-            y =>if ((y == 6 and x >= 11 and x <= 23) or
-            (y == 7 and x >= 4 and x <= 9) or 
-            (x == 10 and y >= 10 and y <= 13) or
-            (x == 11 and (y == 9 or y == 10)) or
-            (x == 10 and y >= 12 and y <= 13)) {
-                // No es transitable
-                    null
-                } else {
-                    self.transitables(game.at(x, y))
-                }})})
-        [17, 14, 11].forEach({ x =>
-            self.objetos(new Cargable(image = "camilla.png", position = game.at(x, 4)))
+
+        (2..23).forEach({ x => (2..13).forEach({ y =>
+
+            if ((y == 6 and x >= 11 and x <= 23) or
+                (y == 7 and x >= 4 and x <= 9) or 
+                (x == 10 and y >= 10 and y <= 13) or
+                (x == 11 and (y == 9 or y == 10)) or
+                (x == 10 and y >= 12 and y <= 13)) {
+
+                null
+
+            } else {
+
+                self.transitables(game.at(x,y))
+
+            }
+
+        })})
+
+
+        [17,14,11].forEach({ x =>
+            self.objetos(
+                new Cargable(
+                    image = "camilla.png",
+                    position = game.at(x,4)
+                )
+            )
         })
     }
 }

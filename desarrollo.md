@@ -13,10 +13,11 @@ Estas pantallas se pasan con el enter.
 - Se creó el archivo coordenadas.wlk para saber las cordenadas actuales en el juego y guiarse.
 
 # Botones
-- El interactuar con las puertas para ir a otras habitaciones con la "Z"
+- El interactuar con las puertas para ir a otras habitaciones con la E
 - Al presionar R se reinicia la habitacion.
 - Al presionar I se reinicia todo.
 - Al presionar ENTER se reinicia el juego rapido.
+- Al presionar C se llega a la lista de controles.
 
 # Primera Habitacion 
 - Dormitorio
@@ -26,10 +27,10 @@ Objetos interactuables:
 - Cama: Subir a la cama libera un Resorte de ella el cual se puede utilizar para alcanzar una llave debajo de la rendija que se encuentra en la habitacion.
 
 # Taller
-- Con la puerta de abajo del dormitorio se llega al Taller.
+- Con la puerta de arriba del dormitorio se llega al Taller.
 
 # Pasillo
-- Con la puerta de arriba del dormitorio se llega al pasillo.
+- Con la puerta de abajo del dormitorio se llega al pasillo.
 - Lo unico interactuable son las puertas que llevan a las habitaciones y la puerta final que necesita un codigo repartido en noticias de diario que se encuentran a lo largo de las habitaciones.
 - Cuando se desbloquea una habitacion se puede volver a entrar sin tener que resolver de nuevo el puzzle.
 

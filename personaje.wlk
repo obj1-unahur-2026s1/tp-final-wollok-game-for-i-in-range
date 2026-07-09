@@ -7,7 +7,9 @@ object personaje {
     var property carga = null
 
     method image() = self.estadoActual().imagePersonaje()
-    method puedeCaminar(proximaPosicion) = habitacionActual.esTransitable(proximaPosicion)
+    method puedeCaminar(proximaPosicion) {
+        return habitacionActual != null and habitacionActual.esTransitable(proximaPosicion)
+    }
     method estaCargando() = carga != null
     method limpiar() {
         inventario.clear()

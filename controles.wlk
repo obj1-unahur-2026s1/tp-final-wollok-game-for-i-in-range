@@ -2,14 +2,21 @@ import pantallas.*
 import personaje.*
 import juego.*
 
-object controles{
-    method interactuarCerca() {
-        const objetos = personaje.habitacionActual().objetos()
-        const puertas = personaje.habitacionActual().puertas()
-        const interactuable = objetos.findOrElse({o => self.estaCerca(o)}, {puertas.findOrDefault({p => self.estaCerca(p)}, null)})
+object controles {
 
-        if (interactuable != null) {
-            interactuable.interactuar()
+    method interactuarCerca() {
+        if (personaje.habitacionActual() != null) {
+            const objetos = personaje.habitacionActual().objetos()
+            const puertas = personaje.habitacionActual().puertas()
+
+            const interactuable = objetos.findOrElse(
+                { o => self.estaCerca(o) },
+                { puertas.findOrDefault({ p => self.estaCerca(p) }, null) }
+            )
+
+            if (interactuable != null) {
+                interactuable.interactuar()
+            }
         }
     }
 
@@ -20,40 +27,51 @@ object controles{
         return (diferenciaX <= 1 and diferenciaY == 0) or (diferenciaY <= 1 and diferenciaX == 0)
     }
 
-    method iniciarControles(){
+    method iniciarControles() {
+        
         keyboard.enter().onPressDo({ 
             if (not juego.juegoIniciado()) {
                 historia.narrarHistoria()
             } else {
-                    if(not game.hasVisual(popUp)){
-                        game.addVisual(popUp)
-                    } else{
-                        game.removeVisual(popUp)
-                        juego.reiniciarJuegoCompleto()
-                    }
+                if (not popUp.estasSeguro()) {
+                    game.addVisual(popUp)
+                    popUp.estasSeguro(true)
+                } else {
+                    popUp.estasSeguro(false)
+                    game.removeVisual(popUp)
+                    juego.reiniciarJuegoCompleto()
+                }
             }
         })
+
         keyboard.s().onPressDo({
-            if (game.hasVisual(popUp))
+            if (game.hasVisual(popUp)) {
                 game.removeVisual(popUp)
+                popUp.estasSeguro(false)
+            }
         })
-    }
-    method controlesEnJuego() {
+
         keyboard.c().onPressDo({
-            if(juego.juegoIniciado()){    
-                if (not game.hasVisual(reglas)){
+            if (juego.juegoIniciado()) {    
+                if (not game.hasVisual(reglas)) {
                     game.addVisual(reglas)
-                } else{
+                } else {
                     game.removeVisual(reglas)
                 }
             }
         })
+
         keyboard.right().onPressDo({ personaje.caminarDerecha() })
         keyboard.left().onPressDo({ personaje.caminarIzquierda() })
         keyboard.up().onPressDo({ personaje.caminarArriba() })
         keyboard.down().onPressDo({ personaje.caminarAbajo() })
+        
+        keyboard.r().onPressDo({ 
+            if (personaje.habitacionActual() != null) {
+                juego.reiniciarHabitacion()
+            }
+        })
 
-        keyboard.r().onPressDo({ juego.reiniciarHabitacion() })
         keyboard.i().onPressDo({ juego.volverAlInicio() })
         
         keyboard.e().onPressDo({

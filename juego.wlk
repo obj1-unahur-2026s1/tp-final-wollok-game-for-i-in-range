@@ -1,75 +1,165 @@
-import controles.* import interactuables.* import habitaciones.* import pantallas.*
-import personaje.* import coordenadas.* import cordura.*
+import controles.*
+import interactuables.*
+import habitaciones.*
+import pantallas.*
+import personaje.*
+import coordenadas.*
+import cordura.*
+import enemigos.*
 
 // objeto juego
 object juego{
+
     var property juegoIniciado = false
+
 
     method iniciar() {
         game.addVisual(inicio)
         habitaciones.inicializar()
         controles.iniciarControles()
     }
+
+
     method empezar(){
+
         if (juegoIniciado) {
-            controles.controlesEnJuego()
+
             habitaciones.cargar(dormitorio, game.at(7,5))
+
             self.cargarUI()
-            game.onTick(2000, "cordura", {cordura.disminuir(1)})
+
+            game.onTick(2000, "cordura", {
+                cordura.disminuir(1)
+            })
+
+            game.onTick(200, "enemigos", {
+                enemigos.moverUno()
+            })
+
+            game.onCollideDo(personaje, {elemento =>
+
+                if (elemento.respondsTo("esEnemigo") and elemento.esEnemigo()) {
+                    elemento.tocar()
+                }
+
+            })
         }
     }
+
+
 // Interfaz de Usuario
     method cargarUI() {
+
         game.addVisual(textoCordura)
         game.addVisual(contadorVisual)
-        game.addVisual(textoCoordenadas) 
+        game.addVisual(textoCoordenadas)
         game.addVisual(botones)
         game.addVisual(inventario)
+
     }
+
+
     method descargarUI() {
+
         game.removeVisual(textoCordura)
         game.removeVisual(contadorVisual)
         game.removeVisual(textoCoordenadas)
         game.removeVisual(botones)
         game.removeVisual(inventario)
+
     }
+
+
     method reiniciarUI() {
+
         self.descargarUI()
         self.cargarUI()
+
     }
+
+
 
 // metodo que reinicia el juego completo
     method reiniciarJuegoCompleto() {
+
         game.clear()
+
         habitaciones.limpiar()
+
         historia.reiniciar()
+
         juegoIniciado = false
-        
+
         self.iniciar()
+
     }
+
+
+
 // metodo que reinicia la habitacion actual
     method reiniciarHabitacion() {
+
         personaje.habitacionActual().reiniciar()
+
         personaje.limpiar()
-        self.cambiarHabitacion(personaje.habitacionActual(), personaje.habitacionActual().posicionPJ())
+
+        self.cambiarHabitacion(
+            personaje.habitacionActual(),
+            personaje.habitacionActual().posicionPJ()
+        )
+
     }
+
+
     method cambiarHabitacion(unaHabitacion, posicion){
+
         self.descargarHabitacionActual()
-        habitaciones.cargar(unaHabitacion, posicion)
+
+        habitaciones.cargar(
+            unaHabitacion,
+            posicion
+        )
+
         self.reiniciarUI()
+
     }
+
+
+
     method descargarHabitacionActual() {
+
         game.removeVisual(personaje.habitacionActual())
+
         game.removeVisual(personaje)
-        personaje.habitacionActual().objetos().forEach({o => game.removeVisual(o)})
+
+
+        personaje.habitacionActual().puertas().forEach({p =>
+            game.removeVisual(p)
+        })
+
+
+        personaje.habitacionActual().objetos().forEach({o =>
+            game.removeVisual(o)
+        })
+
     }
+
+
 
 // metodo que vuelve al menu
     method volverAlInicio() {
+
         game.addVisual(inicio)
+
         self.pausar()
+
     }
+
+
     method pausar(){
+
         juegoIniciado = false
+
     }
+
 }
