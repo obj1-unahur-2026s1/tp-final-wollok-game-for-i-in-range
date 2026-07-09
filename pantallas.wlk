@@ -1,10 +1,5 @@
 import juego.*
 
-object inicio {
-    method image() = "inicio.gif"
-    method position() = game.at(0,0)
-}
-
 class Pantalla {
     const property image
     const property position = game.at(0,0) 
@@ -36,16 +31,11 @@ object botones {
     const property image = "botones.png"
     method position() = game.at(20, 13)
 }
-object popUp{
-    const property image = "popUp.png"
-    const property position = game.at(0,0)
-    var property estasSeguro = false
-}
-object reglas{
-    method image() = "controles.png"
+object inventario {
+    const property image = "inventario.png"
     method position() = game.at(0, 0)
 }
-object gameOver {
-    method image() = "gameOver.png"
-    method position() = game.at(0,0)
-}
+object inicio inherits Pantalla(image = "inicio.gif"){}
+object popUp inherits Pantalla(image = "popUp.png"){}
+object reglas inherits Pantalla(image = "controles.png"){}
+object gameOver inherits Pantalla(image = "gameOver.png"){}

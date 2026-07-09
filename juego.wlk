@@ -12,21 +12,26 @@ object juego{
     }
     method empezar(){
         if (juegoIniciado) {
+            controles.controlesEnJuego()
             habitaciones.cargar(dormitorio, game.at(7,5))
             self.cargarUI()
             game.onTick(2000, "cordura", {cordura.disminuir(1)})
         }
     }
-
+// Interfaz de Usuario
     method cargarUI() {
         game.addVisual(textoCordura)
         game.addVisual(contadorVisual)
         game.addVisual(textoCoordenadas) 
+        game.addVisual(botones)
+        game.addVisual(inventario)
     }
     method descargarUI() {
         game.removeVisual(textoCordura)
         game.removeVisual(contadorVisual)
         game.removeVisual(textoCoordenadas)
+        game.removeVisual(botones)
+        game.removeVisual(inventario)
     }
     method reiniciarUI() {
         self.descargarUI()
@@ -37,15 +42,16 @@ object juego{
     method reiniciarJuegoCompleto() {
         game.clear()
         habitaciones.limpiar()
-        self.iniciar()
         historia.reiniciar()
         juegoIniciado = false
+        
+        self.iniciar()
     }
 // metodo que reinicia la habitacion actual
     method reiniciarHabitacion() {
         personaje.habitacionActual().reiniciar()
         personaje.limpiar()
-        self.cambiarHabitacion(personaje.habitacionActual(), personaje.position())
+        self.cambiarHabitacion(personaje.habitacionActual(), personaje.habitacionActual().posicionPJ())
     }
     method cambiarHabitacion(unaHabitacion, posicion){
         self.descargarHabitacionActual()
@@ -61,5 +67,9 @@ object juego{
 // metodo que vuelve al menu
     method volverAlInicio() {
         game.addVisual(inicio)
+        self.pausar()
+    }
+    method pausar(){
+        juegoIniciado = false
     }
 }

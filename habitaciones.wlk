@@ -11,24 +11,16 @@ class Habitacion {
     // comportamiento
     method esTransitable(celda) = transitables.contains(celda)
     method position() = game.origin()
+    method posicionPJ() = puertas.first().position()
     
-    method objetos(unObjeto) {
-        objetos.add(unObjeto)
-    }
-
-    method puertas(unaPuerta) {
-        puertas.add(unaPuerta)
-    }
-    
-    method transitables(unaCelda) {
-        transitables.add(unaCelda)
-    }
+    method objetos(unObjeto) { objetos.add(unObjeto) }
+    method puertas(unaPuerta) { puertas.add(unaPuerta) }
+    method transitables(unaCelda) { transitables.add(unaCelda) }
 
     method limpiar() {
         objetos.clear()
         transitables.clear()
     }
-
     method reiniciar() {
         self.limpiar()
         self.inicializar()
@@ -41,7 +33,7 @@ object habitaciones {
     const habitaciones = [dormitorio, tallerMantenimiento, pasilloHabitaciones, habitacionCamillas]
 
     method inicializar() {
-        self.crearParDePuertas(dormitorio, 6, 6, tallerMantenimiento, 23, 3)
+        self.crearParDePuertas(dormitorio, 6, 6, tallerMantenimiento, 22, 4)
         self.crearParDePuertas(dormitorio, 5, 2, pasilloHabitaciones, 17, 4)
         self.crearParDePuertas(pasilloHabitaciones, 15, 7, habitacionCamillas, 4, 10)
         habitaciones.forEach({h => h.inicializar()})
@@ -71,13 +63,14 @@ object habitaciones {
     }
 }
 object dormitorio inherits Habitacion(image = "dormitorio.png") {
+    override method posicionPJ() = game.at(7, 5)
     override method inicializar() {
         (4..18).forEach({ x => (1 ..11).forEach({ y => self.transitables(game.at(x, y)) }) })
         const silla = new Cargable(image = "silla.png", position = game.at(10, 10))
         self.objetos(silla)
     }
 }
-object tallerMantenimiento inherits Habitacion(image = "habitacionPRUEBA.png") {
+object tallerMantenimiento inherits Habitacion(image = "taller.png") {
     override method inicializar() {
         (1..25).forEach({ x => (1 ..15).forEach({ y => self.transitables(game.at(x, y)) }) })
     }
@@ -98,7 +91,7 @@ object habitacionCamillas inherits Habitacion(image = "habitacionCamillas.png") 
                 // No es transitable
                     null
                 } else {
-                    habitacionCamillas.transitables(game.at(x, y))
+                    self.transitables(game.at(x, y))
                 }})})
         [17, 14, 11].forEach({ x =>
             self.objetos(new Cargable(image = "camilla.png", position = game.at(x, 4)))

@@ -1,4 +1,3 @@
-import cordura.*
 import juego.*
 import personaje.*
 class Interactuable {
