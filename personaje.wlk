@@ -15,6 +15,7 @@ object personaje {
     }
     method estaCargando() = carga != null
     method limpiar() {
+        llaves = 0
         ranura1 = null
         ranura2 = null
         ranura3 = null

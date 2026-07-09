@@ -76,7 +76,7 @@ object controles {
             }
         })
 
-        keyboard.i().onPressDo({ juego.volverAlInicio() })
+        keyboard.i().onPressDo({ if(juego.juegoIniciado())juego.volverAlInicio() })
 
         keyboard.e().onPressDo({
             if (personaje.estaCargando()) {

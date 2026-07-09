@@ -101,6 +101,7 @@ object juego{
         historia.reiniciar()
 
         juegoIniciado = false
+        ticksConfigurados = false
 
         self.iniciar()
 
@@ -164,12 +165,4 @@ object juego{
         self.reiniciarJuegoCompleto()
 
     }
-
-
-    method pausar(){
-
-        juegoIniciado = false
-
-    }
-
 }

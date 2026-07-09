@@ -112,6 +112,11 @@ object dormitorio inherits Habitacion(image = "dormitorio.png") {
 
     override method posicionPJ() = game.at(7,5)
 
+    override method reiniciar() {
+        super()
+        tallerMantenimiento.reiniciar()
+    }
+
     override method inicializar() {
         (4..18).forEach({ x => (1..11).forEach({ y => self.transitables(game.at(x,y)) }) })
 
