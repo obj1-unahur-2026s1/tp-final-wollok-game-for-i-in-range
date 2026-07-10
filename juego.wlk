@@ -9,7 +9,6 @@ import enemigos.*
 
 // objeto juego
 object juego{
-
     var property juegoIniciado = false
     var ticksConfigurados = false
 
@@ -124,11 +123,8 @@ object juego{
     }
 
     method finalizarConVictoria() {
-        game.removeVisual(personaje)
+        self.reiniciarJuegoCompleto()
         game.addVisual(pantallaVictoria)
-
-        juegoIniciado = false
-        ticksConfigurados = false
     }
 }
 object interfaz{

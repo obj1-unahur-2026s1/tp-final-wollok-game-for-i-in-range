@@ -2,10 +2,8 @@
 - Se empieza con enter
 
 # Registro de Bugs
-- La pantalla final registra la e y devuelve error
-- La pantalla final registra el enter y reinicia el juego al dormitorio(no carga la IU)
 - En el game over registra todas las teclas
-- Al reiniciar la habitacion se reinician todos los objetos incluso los obtenidos en otra habitacion (aunque sino se duplican los elementos xd)
+- Al reiniciar la habitacion se reinician todos los objetos incluso los obtenidos en otra habitacion (aunque sino se duplican los elementos)
 
 # Pantallas de Historia
 - 3 Diarios de noticias: creacion del asilo, internos y noticia de asesinato.
