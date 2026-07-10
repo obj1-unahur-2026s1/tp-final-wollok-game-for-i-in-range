@@ -2,16 +2,12 @@ import pantallas.*
 import personaje.*
 object cordura {
     var property nivel = 100
-    var property gameOverMostrado = false
     
     method disminuir(cantidad) { 
         nivel -= cantidad 
-        if (nivel <=0){
-             nivel = 0
-            if (!gameOverMostrado){
-                gameOverMostrado = true
-                self.mostrarGameOver()
-            }
+        if (nivel == 0){
+            nivel = 0
+            gameOver.perder()
         }    
     }
     method aumentar(cantidad) {
@@ -22,12 +18,8 @@ object cordura {
     }
     method reiniciar() {
         nivel = 100
-        gameOverMostrado = false
     }
-    method mostrarGameOver(){
-        game.removeVisual(personaje)
-        game.addVisual(gameOver)
-    }
+    
 }
 
 // Visuales del juego

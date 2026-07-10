@@ -8,8 +8,10 @@ import juego.*
 class Habitacion {
     const property image 
     const property objetos = []
+    const property enemigosHab = []
     const property puertas = [] 
     const transitables = []
+    var property puzzleResuelto = false
 
     // comportamiento
     method esTransitable(celda) = transitables.contains(celda)
@@ -18,6 +20,14 @@ class Habitacion {
     
     method objetos(unObjeto) {
         objetos.add(unObjeto)
+    }
+
+    method enemigos(unEnemigo){
+        enemigosHab.add(unEnemigo)
+    }
+
+    method quitarEnemigo(unEnemigo){
+        enemigosHab.remove(unEnemigo)
     }
 
     method quitarObjeto(unObjeto) {
@@ -37,6 +47,7 @@ class Habitacion {
     method limpiar() {
         objetos.clear()
         puertas.clear()
+        enemigosHab.clear()
         transitables.clear()
     }
 
@@ -45,8 +56,11 @@ class Habitacion {
     method registrarNota(unaNota) {}
 
     method reiniciar() {
+        puzzleResuelto = false 
+
         objetos.clear()
         transitables.clear()
+        enemigosHab.clear()
         self.inicializar()
     }
 
@@ -54,18 +68,18 @@ class Habitacion {
 }
 
 object habitaciones {
-    const habitaciones = [dormitorio, tallerMantenimiento, pasilloHabitaciones, habitacionCamillas, archivoDelDirector]
+    const todas = [dormitorio, tallerMantenimiento, pasilloHabitaciones, habitacionCamillas, archivoDelDirector]
 
     method inicializar() {
         self.crearParDePuertas(dormitorio, 6, 6, tallerMantenimiento, 22, 4)
         self.crearParDePuertas(dormitorio, 5, 2, pasilloHabitaciones, 17, 4)
         self.crearParDePuertas(pasilloHabitaciones, 15, 7, habitacionCamillas, 4, 10)
         self.crearParDePuertas(pasilloHabitaciones, 10, 9, archivoDelDirector, 20, 9)
-        habitaciones.forEach({h => h.inicializar()})
+        todas.forEach({h => h.inicializar()})
     }
 
     method limpiar() {
-        habitaciones.forEach({h => h.limpiar()})
+        todas.forEach({h => h.limpiar()})
         enemigos.limpiar()
     }
 
@@ -103,23 +117,20 @@ object habitaciones {
 
         unaHabitacion.puertas().forEach({p => game.addVisual(p)})
         unaHabitacion.objetos().forEach({o => game.addVisual(o)})
+        unaHabitacion.enemigosHab().forEach({e => game.addVisual(e)})
 
         game.addVisual(personaje)
     }
 }
 
 object dormitorio inherits Habitacion(image = "dormitorio.png") {
-
     override method posicionPJ() = game.at(7,5)
-
     override method reiniciar() {
         super()
         tallerMantenimiento.reiniciar()
     }
-
     override method inicializar() {
         (4..18).forEach({ x => (1..11).forEach({ y => self.transitables(game.at(x,y)) }) })
-
         const silla = new Cargable(
             image = "silla.png",
             position = game.at(10,10)
@@ -183,9 +194,9 @@ object tallerMantenimiento inherits Habitacion(image = "taller.png") {
             position = game.at(3, 4)
         )
 
-        self.objetos(enemigo1)
-        self.objetos(enemigo2)
-        self.objetos(enemigo3)
+        self.enemigos(enemigo1)
+        self.enemigos(enemigo2)
+        self.enemigos(enemigo3)
         self.objetos(pocion)
         self.objetos(llave)
 
@@ -224,7 +235,7 @@ object pasilloHabitaciones inherits Habitacion(image = "pasillo.png") {
         const salidaFinal = new SalidaFinal(
             image = "cuadrado.png",
             position = game.at(12, 10),
-            llavesNecesarias = 1
+            llavesNecesarias = 0 //para pruebas mas rapido 
         )
 
         self.objetos(salidaFinal)
@@ -232,8 +243,6 @@ object pasilloHabitaciones inherits Habitacion(image = "pasillo.png") {
 }
 
 object habitacionCamillas inherits Habitacion(image = "habitacionCamillas.png") {
-    
-    var property puzzleResuelto = false
 
     override method verificarCamillas(){
         if (puzzleResuelto) {
@@ -293,7 +302,6 @@ object archivoDelDirector inherits Habitacion(image = "habitacionArchivo.png") {
     var ronda = 1
     var progreso = 0
     var ordenCorrecto = []
-    var property puzzleResuelto = false
     const palancas = []
     const enemigosPropios = []
     const notasPropias = []
@@ -443,7 +451,7 @@ object archivoDelDirector inherits Habitacion(image = "habitacionArchivo.png") {
             eje = "horizontal",
             subiendo = false
         )
-        self.objetos(enemigo)
+        self.enemigos(enemigo)
         game.addVisual(enemigo)
         enemigos.agregar(enemigo)
         enemigosPropios.add(enemigo)
@@ -454,7 +462,7 @@ object archivoDelDirector inherits Habitacion(image = "habitacionArchivo.png") {
 
         enemigosPropios.forEach({e =>
             game.removeVisual(e)
-            self.quitarObjeto(e)
+            self.quitarEnemigo(e)
             enemigos.quitar(e)
         })
         enemigosPropios.clear()

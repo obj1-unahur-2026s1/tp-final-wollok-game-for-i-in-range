@@ -4,32 +4,10 @@ import juego.*
 
 object controles {
 
-    method interactuarCerca() {
-        if (personaje.habitacionActual() != null) {
-            const objetos = personaje.habitacionActual().objetos()
-            const puertas = personaje.habitacionActual().puertas()
-
-            const interactuable = objetos.findOrElse(
-                { o => self.estaCerca(o) },
-                { puertas.findOrDefault({ p => self.estaCerca(p) }, null) }
-            )
-
-            if (interactuable != null) {
-                interactuable.interactuar()
-            }
-        }
-    }
-
-    method estaCerca(unObjeto) {
-        const diferenciaX = (personaje.position().x() - unObjeto.position().x()).abs()
-        const diferenciaY = (personaje.position().y() - unObjeto.position().y()).abs()
-
-        return (diferenciaX <= 1 and diferenciaY == 0) or (diferenciaY <= 1 and diferenciaX == 0)
-    }
-
     method iniciarControles() {
 
         keyboard.enter().onPressDo({ 
+            if (game.hasVisual(inicio)) game.removeVisual(inicio)
             if (not juego.juegoIniciado()) {
                 historia.narrarHistoria()
             } else {
@@ -83,7 +61,7 @@ object controles {
                 personaje.carga(null)
                 personaje.habitacionActual().verificarCamillas()
             } else {
-                self.interactuarCerca()
+                personaje.interactuarCerca()
             }
         })
     }

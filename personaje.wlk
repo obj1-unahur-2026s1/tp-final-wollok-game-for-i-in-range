@@ -15,11 +15,12 @@ object personaje {
     }
     method estaCargando() = carga != null
     method limpiar() {
-        llaves = 0
         ranura1 = null
         ranura2 = null
         ranura3 = null
         carga = null
+        llaves = 0
+        cordura.nivel(100)
     }
 
     method inventario() = [ranura1, ranura2, ranura3]
@@ -116,4 +117,28 @@ object personaje {
     method sumarLlave(){
         llaves +=1
     }
+
+        method interactuarCerca() {
+        if (habitacionActual != null) {
+            const objetos = habitacionActual.objetos()
+            const puertas = habitacionActual.puertas()
+
+            const interactuable = objetos.findOrElse(
+                { o => self.estaCerca(o) },
+                { puertas.findOrDefault({ p => self.estaCerca(p) }, null) }
+            )
+
+            if (interactuable != null) {
+                interactuable.interactuar()
+            }
+        }
+    }
+
+    method estaCerca(unObjeto) {
+        const diferenciaX = (position.x() - unObjeto.position().x()).abs()
+        const diferenciaY = (position.y() - unObjeto.position().y()).abs()
+
+        return (diferenciaX <= 1 and diferenciaY == 0) or (diferenciaY <= 1 and diferenciaX == 0)
+    }
+
 }

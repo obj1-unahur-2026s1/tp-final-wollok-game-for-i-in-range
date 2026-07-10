@@ -1,3 +1,4 @@
+import personaje.*
 import juego.*
 
 class Pantalla {
@@ -46,7 +47,18 @@ object popUp inherits Pantalla(image = "popUp.png"){
     var property estasSeguro = false
 }
 object reglas inherits Pantalla(image = "controles.png"){}
-object gameOver inherits Pantalla(image = "gameOver.png"){}
+object gameOver inherits Pantalla(image = "gameOver.png"){
+    method perder(){
+        if (not game.hasVisual(self)){
+            self.mostrarGameOver()
+        }
+
+    }
+    method mostrarGameOver(){
+        game.removeVisual(personaje)
+        game.addVisual(self)
+    }
+}
 object pantallaVictoria inherits Pantalla(image = "pantallaVictoria.png"){}
 object papelDeCercaVisual inherits Pantalla(image = "papelDeCerca.png"){}
 object oscurecedorVisual inherits Pantalla(image = "oscurecedor.png"){}

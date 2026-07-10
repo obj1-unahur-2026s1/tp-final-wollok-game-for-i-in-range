@@ -13,7 +13,6 @@ object juego{
     var property juegoIniciado = false
     var ticksConfigurados = false
 
-
     method iniciar() {
         game.addVisual(inicio)
         habitaciones.inicializar()
@@ -27,7 +26,7 @@ object juego{
 
             habitaciones.cargar(dormitorio, game.at(7,5))
 
-            self.cargarUI()
+            interfaz.cargarUI()
 
             if (not ticksConfigurados) {
                 ticksConfigurados = true
@@ -42,50 +41,6 @@ object juego{
             }
         }
     }
-
-
-// Interfaz de Usuario
-    method cargarUI() {
-
-        game.addVisual(textoCordura)
-        game.addVisual(contadorVisual)
-        game.addVisual(textoCoordenadas)
-        game.addVisual(botones)
-        game.addVisual(inventario)
-        game.addVisual(iconoLlave)
-        game.addVisual(textoLlaves)
-
-        personaje.inventario().forEach({item =>
-            if (item != null) {
-                game.removeVisual(item)
-                game.addVisual(item)
-            }
-        })
-
-    }
-
-
-    method descargarUI() {
-
-        game.removeVisual(textoCordura)
-        game.removeVisual(contadorVisual)
-        game.removeVisual(textoCoordenadas)
-        game.removeVisual(botones)
-        game.removeVisual(inventario)
-        game.removeVisual(iconoLlave)
-        game.removeVisual(textoLlaves)
-
-    }
-
-
-    method reiniciarUI() {
-
-        self.descargarUI()
-        self.cargarUI()
-
-    }
-
-
 
 // metodo que reinicia el juego completo
     method reiniciarJuegoCompleto() {
@@ -133,7 +88,7 @@ object juego{
             posicion
         )
 
-        self.reiniciarUI()
+        interfaz.reiniciarUI()
 
     }
 
@@ -155,6 +110,8 @@ object juego{
             game.removeVisual(o)
         })
 
+        personaje.habitacionActual().enemigosHab().forEach({e => game.removeVisual(e)})
+
     }
 
 
@@ -169,5 +126,49 @@ object juego{
     method finalizarConVictoria() {
         game.removeVisual(personaje)
         game.addVisual(pantallaVictoria)
+
+        juegoIniciado = false
+        ticksConfigurados = false
+    }
+}
+object interfaz{
+
+    method cargarUI() {
+
+        game.addVisual(textoCordura)
+        game.addVisual(contadorVisual)
+        game.addVisual(textoCoordenadas)
+        game.addVisual(botones)
+        game.addVisual(inventario)
+        game.addVisual(iconoLlave)
+        game.addVisual(textoLlaves)
+
+        personaje.inventario().forEach({item =>
+            if (item != null) {
+                game.removeVisual(item)
+                game.addVisual(item)
+            }
+        })
+
+    }
+
+    method descargarUI() {
+
+        game.removeVisual(textoCordura)
+        game.removeVisual(contadorVisual)
+        game.removeVisual(textoCoordenadas)
+        game.removeVisual(botones)
+        game.removeVisual(inventario)
+        game.removeVisual(iconoLlave)
+        game.removeVisual(textoLlaves)
+
+    }
+
+
+    method reiniciarUI() {
+
+        self.descargarUI()
+        self.cargarUI()
+
     }
 }

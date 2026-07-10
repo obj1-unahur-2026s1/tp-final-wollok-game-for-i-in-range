@@ -1,19 +1,24 @@
 # Pantalla de Inicio
-- Se empieza con enter, hay que gregar dos botones mas: controles del juego/breve historia
+- Se empieza con enter
+
+# Registro de Bugs
+- La pantalla final registra la e y devuelve error
+- La pantalla final registra el enter y reinicia el juego al dormitorio(no carga la IU)
+- En el game over registra todas las teclas
+- Al reiniciar la habitacion se reinician todos los objetos incluso los obtenidos en otra habitacion (aunque sino se duplican los elementos xd)
 
 # Pantallas de Historia
 - 3 Diarios de noticias: creacion del asilo, internos y noticia de asesinato.
-- Archivo del internado René Monterreal.
+- Archivo del internado.
 Estas pantallas se pasan con el enter.
--Se agrego la pantalla "pantallaVictoria", se necesitarian llaves igual a las habitaciones, puse una de momento, para probar(Es la puerta de arriba en el pasillo)
+- Se agrego la pantalla "pantallaVictoria", se necesitarian llaves igual a las habitaciones, puse una de momento, para probar (Es la puerta de arriba en el pasillo)
 
 # General
 - Crear boton de reinicio de nivel/habitacion
 - Boton de volver al inicio (supongo que no se puede guardar el proceso asi que con una advertencia de que no se guarda)
 - Temporizador general para medir la cordura 
 - Se creó el archivo coordenadas.wlk para saber las cordenadas actuales en el juego y guiarse.
-- Cuando se agarra un item se pone en el inventario (No se como hacer que queden bien posicionado, de ultima movemos el inventario un poco)
-
+- Cuando se agarra un item se pone en el inventario
 
 # Botones
 - El interactuar con las puertas para ir a otras habitaciones con la E
@@ -27,7 +32,7 @@ Estas pantallas se pasan con el enter.
 # Primera Habitacion 
 - Dormitorio
 Objetos interactuables:
-- Silla: La silla debe moverla si su objetivo es llegar a la ventana de una de las puertas al lado de una de las camas. Eso abre el cerrojo (ruido de cerrojo) para poder pasar a una pequeña habitacion donde encontrara las primeras pildoras.
+- Silla: La silla debe moverla si su objetivo es llegar a una de las ventanas.
 - Cajonera: Interactuar con ella devuelve un papel el cual cuenta un poco mas de su historia y en la esquina inferior se encuentra una de las Letras codigo para la salida final.
 - Cama: Subir a la cama libera un Resorte de ella el cual se puede utilizar para alcanzar una llave debajo de la rendija que se encuentra en la habitacion.
 
