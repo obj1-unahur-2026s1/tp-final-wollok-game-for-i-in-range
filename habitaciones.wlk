@@ -137,6 +137,8 @@ object dormitorio inherits Habitacion(image = "dormitorio.png") {
         )
 
         self.objetos(silla)
+        self.objetos(resorte)
+        self.objetos(brillo)
     }
 }
 

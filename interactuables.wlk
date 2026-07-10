@@ -1,3 +1,4 @@
+import habitaciones.*
 import juego.*
 import personaje.*
 import pantallas.*
@@ -51,8 +52,8 @@ class Cargable inherits Interactuable {
 
 class Guardable inherits Interactuable {
 
-    const property image
-    var ranura = null
+    var property image
+    var property ranura = null
 
     override method position() {
         if (ranura == null) {
@@ -73,19 +74,6 @@ class Guardable inherits Interactuable {
 
     method usar() {}
 }
-
-
-class Contenedor inherits Guardable {
-
-    var objetoInterior
-
-    override method interactuar() {
-        if (not personaje.inventario().contains(self))
-            personaje.obtenerObjeto(objetoInterior)
-    }
-}
-
-
 class PocionDeCordura inherits Guardable {
 
     override method usar() {
@@ -184,5 +172,20 @@ class SalidaFinal inherits Interactuable {
         if (personaje.llaves() >= llavesNecesarias) {
             juego.finalizarConVictoria()
         }
+    }
+}
+
+object brillo inherits Llave(image = "brillo.gif", position = game.at(13,1)){
+    override method interactuar(){
+        if(personaje.inventario().contains(resorte)){
+            super()
+            personaje.usarRanura(resorte.ranura())
+        }
+    }
+}
+object resorte inherits Guardable(image = "cuadrado.png", position = game.at(15,5)){   
+    override method interactuar(){
+        self.image("resorte.png")
+        super()
     }
 }

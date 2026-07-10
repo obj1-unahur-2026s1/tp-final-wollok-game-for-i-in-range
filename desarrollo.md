@@ -4,6 +4,7 @@
 # Registro de Bugs
 - En el game over registra todas las teclas
 - Al reiniciar la habitacion se reinician todos los objetos incluso los obtenidos en otra habitacion (aunque sino se duplican los elementos)
+- El resorte del dormitorio se puede usar en la nada, sin agarrar la llave 
 
 # Pantallas de Historia
 - 3 Diarios de noticias: creacion del asilo, internos y noticia de asesinato.
@@ -30,8 +31,6 @@ Estas pantallas se pasan con el enter.
 # Primera Habitacion 
 - Dormitorio
 Objetos interactuables:
-- Silla: La silla debe moverla si su objetivo es llegar a una de las ventanas.
-- Cajonera: Interactuar con ella devuelve un papel el cual cuenta un poco mas de su historia y en la esquina inferior se encuentra una de las Letras codigo para la salida final.
 - Cama: Subir a la cama libera un Resorte de ella el cual se puede utilizar para alcanzar una llave debajo de la rendija que se encuentra en la habitacion.
 
 # Taller
