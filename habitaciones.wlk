@@ -246,6 +246,12 @@ object habitacionCamillas inherits Habitacion(image = "habitacionCamillas.png") 
         if (camilla1 and camilla2 and camilla3) {
             puzzleResuelto = true
             personaje.sumarLlave()
+            const pocion = new PocionDeCordura(
+                image = "pocionDeCordura.png",
+                position = game.at(6,9)
+            )
+            self.objetos(pocion)
+            game.addVisual(pocion)
         }
          return null
     }
