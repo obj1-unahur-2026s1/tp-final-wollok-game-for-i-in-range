@@ -6,10 +6,7 @@ import cordura.*
 
 class Interactuable {
     var property position
-
     method interactuar()
-
-    method esEnemigo() = false
 }
 
 class Puerta inherits Interactuable {
@@ -54,6 +51,7 @@ class Guardable inherits Interactuable {
 
     var property image
     var property ranura = null
+    var property puedeUsarse = true
 
     override method position() {
         if (ranura == null) {
@@ -177,15 +175,20 @@ class SalidaFinal inherits Interactuable {
 
 object brillo inherits Llave(image = "brillo.gif", position = game.at(13,1)){
     override method interactuar(){
-        if(personaje.inventario().contains(resorte)){
+        if(personaje.inventario().any({o => o != null and o.esResorte()})){
+            const resorte = personaje.inventario().find({o => o.esResorte()})
             super()
+            resorte.puedeUsarse(true)
             personaje.usarRanura(resorte.ranura())
         }
     }
 }
-object resorte inherits Guardable(image = "cuadrado.png", position = game.at(15,5)){   
+class Resorte inherits Guardable{
+    const property esResorte = true
+    
     override method interactuar(){
         self.image("resorte.png")
         super()
+        self.puedeUsarse(false)
     }
 }

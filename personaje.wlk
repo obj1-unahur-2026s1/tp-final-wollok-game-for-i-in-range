@@ -57,7 +57,7 @@ object personaje {
 
     method usarRanura(numero) {
         const item = self.itemEnRanura(numero)
-        if (item != null) {
+        if (item != null and item.puedeUsarse()) {
             item.usar()
             item.sacarDeInventario()
             game.removeVisual(item)

@@ -43,43 +43,30 @@ object juego{
 
 // metodo que reinicia el juego completo
     method reiniciarJuegoCompleto() {
-
         game.clear()
-
         habitaciones.limpiar()
-
         personaje.limpiar()
-
         cordura.reiniciar()
-
         historia.reiniciar()
 
         juegoIniciado = false
         ticksConfigurados = false
 
         self.iniciar()
-
     }
-
-
 
 // metodo que reinicia la habitacion actual
     method reiniciarHabitacion() {
-
         personaje.habitacionActual().reiniciar()
-
         personaje.limpiar()
 
         self.cambiarHabitacion(
             personaje.habitacionActual(),
             personaje.habitacionActual().posicionPJ()
         )
-
     }
 
-
     method cambiarHabitacion(unaHabitacion, posicion){
-
         self.descargarHabitacionActual()
 
         habitaciones.cargar(
@@ -88,49 +75,28 @@ object juego{
         )
 
         interfaz.reiniciarUI()
-
     }
 
-
-
     method descargarHabitacionActual() {
-
         game.removeVisual(personaje.habitacionActual())
-
         game.removeVisual(personaje)
-
 
         personaje.habitacionActual().puertas().forEach({p =>
             game.removeVisual(p)
         })
-
-
         personaje.habitacionActual().objetos().forEach({o =>
             game.removeVisual(o)
         })
-
         personaje.habitacionActual().enemigosHab().forEach({e => game.removeVisual(e)})
-
     }
-
-
-
-// metodo que vuelve al menu
-    method volverAlInicio() {
-
-        self.reiniciarJuegoCompleto()
-
-    }
-
+//pantalla victoria
     method finalizarConVictoria() {
         self.reiniciarJuegoCompleto()
         game.addVisual(pantallaVictoria)
     }
 }
 object interfaz{
-
     method cargarUI() {
-
         game.addVisual(textoCordura)
         game.addVisual(contadorVisual)
         game.addVisual(textoCoordenadas)
@@ -145,11 +111,8 @@ object interfaz{
                 game.addVisual(item)
             }
         })
-
     }
-
     method descargarUI() {
-
         game.removeVisual(textoCordura)
         game.removeVisual(contadorVisual)
         game.removeVisual(textoCoordenadas)
@@ -157,14 +120,9 @@ object interfaz{
         game.removeVisual(inventario)
         game.removeVisual(iconoLlave)
         game.removeVisual(textoLlaves)
-
     }
-
-
     method reiniciarUI() {
-
         self.descargarUI()
         self.cargarUI()
-
     }
 }

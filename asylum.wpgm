@@ -1,4 +1,4 @@
-    import juego.*
+import juego.*
 
 program asylum {
     game.cellSize(64)
