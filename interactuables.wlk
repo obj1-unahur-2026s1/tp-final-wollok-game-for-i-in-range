@@ -173,3 +173,16 @@ class Llave inherits Interactuable {
         personaje.habitacionActual().quitarObjeto(self)
     }
 }
+
+
+class SalidaFinal inherits Interactuable {
+
+    const property image
+    const property llavesNecesarias
+
+    override method interactuar() {
+        if (personaje.llaves() >= llavesNecesarias) {
+            juego.finalizarConVictoria()
+        }
+    }
+}

@@ -112,6 +112,7 @@ object personaje {
             carga.position(position)
         }
     } 
+
     method sumarLlave(){
         llaves +=1
     }

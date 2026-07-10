@@ -47,6 +47,7 @@ object popUp inherits Pantalla(image = "popUp.png"){
 }
 object reglas inherits Pantalla(image = "controles.png"){}
 object gameOver inherits Pantalla(image = "gameOver.png"){}
+object pantallaVictoria inherits Pantalla(image = "pantallaVictoria.png"){}
 object papelDeCercaVisual inherits Pantalla(image = "papelDeCerca.png"){}
 object oscurecedorVisual inherits Pantalla(image = "oscurecedor.png"){}
 object textoOrdenPalancas {

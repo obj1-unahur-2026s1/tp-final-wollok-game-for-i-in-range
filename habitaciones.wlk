@@ -2,6 +2,7 @@ import pantallas.*
 import personaje.*
 import interactuables.*
 import enemigos.*
+import juego.*
 
 // clase habitacion
 class Habitacion {
@@ -60,7 +61,6 @@ object habitaciones {
         self.crearParDePuertas(dormitorio, 5, 2, pasilloHabitaciones, 17, 4)
         self.crearParDePuertas(pasilloHabitaciones, 15, 7, habitacionCamillas, 4, 10)
         self.crearParDePuertas(pasilloHabitaciones, 10, 9, archivoDelDirector, 20, 9)
-        self.crearParDePuertas(pasilloHabitaciones, 12, 9, archivoDelDirector, 20, 9)
         habitaciones.forEach({h => h.inicializar()})
     }
 
@@ -220,6 +220,14 @@ object pasilloHabitaciones inherits Habitacion(image = "pasillo.png") {
             }
 
         })})
+
+        const salidaFinal = new SalidaFinal(
+            image = "cuadrado.png",
+            position = game.at(12, 10),
+            llavesNecesarias = 1
+        )
+
+        self.objetos(salidaFinal)
     }
 }
 

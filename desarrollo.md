@@ -5,6 +5,7 @@
 - 3 Diarios de noticias: creacion del asilo, internos y noticia de asesinato.
 - Archivo del internado René Monterreal.
 Estas pantallas se pasan con el enter.
+-Se agrego la pantalla "pantallaVictoria", se necesitarian llaves igual a las habitaciones, puse una de momento, para probar(Es la puerta de arriba en el pasillo)
 
 # General
 - Crear boton de reinicio de nivel/habitacion
@@ -12,6 +13,7 @@ Estas pantallas se pasan con el enter.
 - Temporizador general para medir la cordura 
 - Se creó el archivo coordenadas.wlk para saber las cordenadas actuales en el juego y guiarse.
 - Cuando se agarra un item se pone en el inventario (No se como hacer que queden bien posicionado, de ultima movemos el inventario un poco)
+
 
 # Botones
 - El interactuar con las puertas para ir a otras habitaciones con la E

@@ -165,4 +165,9 @@ object juego{
         self.reiniciarJuegoCompleto()
 
     }
+
+    method finalizarConVictoria() {
+        game.removeVisual(personaje)
+        game.addVisual(pantallaVictoria)
+    }
 }
