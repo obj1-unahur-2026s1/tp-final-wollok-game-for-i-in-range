@@ -11,7 +11,6 @@ object diario {
     method abrir() {
         self.reiniciarPagina()
         abierto = true
-
         game.addVisual(diarioVisual)
         game.addVisual(tituloDiario)
         game.addVisual(objetivosTexto)
@@ -23,7 +22,6 @@ object diario {
 
     method cerrar() {
         abierto = false
-
         game.removeVisual(diarioVisual)
         game.removeVisual(tituloDiario)
         game.removeVisual(objetivosTexto)
