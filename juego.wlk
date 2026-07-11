@@ -98,13 +98,13 @@ object juego{
 }
 object interfaz{
     method cargarUI() {
-        game.addVisual(textoCordura)
-        game.addVisual(contadorVisual)
-        game.addVisual(textoCoordenadas)
         game.addVisual(botones)
         game.addVisual(inventario)
         game.addVisual(iconoLlave)
+        game.addVisual(contadorVisual)
+        game.addVisual(textoCoordenadas)
         game.addVisual(textoLlaves)
+        game.addVisual(textoCordura)
 
         personaje.inventario().forEach({item =>
             if (item != null) {

@@ -30,7 +30,8 @@ Estas pantallas se pasan con el enter.
 # Primera Habitacion 
 - Dormitorio
 Objetos interactuables:
-- Cama: Subir a la cama libera un Resorte de ella el cual se puede utilizar para alcanzar una llave debajo de la rendija que se encuentra en la habitacion.
+- Cama: Interactuar con la cama de la derecha libera un Resorte el cual se puede utilizar para alcanzar una llave debajo de la rendija que se encuentra en la habitacion.
+- La silla esta colocada en la ventana para mirar hacia ella y obtener la pocion.
 
 # Taller
 - Con la puerta de arriba del dormitorio se llega al Taller.

@@ -18,30 +18,15 @@ class Habitacion {
     method position() = game.origin()
     method posicionPJ() = puertas.first().position()
     
-    method objetos(unObjeto) {
-        objetos.add(unObjeto)
-    }
-
-    method enemigos(unEnemigo){
-        enemigosHab.add(unEnemigo)
-    }
-
-    method quitarEnemigo(unEnemigo){
-        enemigosHab.remove(unEnemigo)
-    }
-
+    method puertas(unaPuerta) { puertas.add(unaPuerta) }
+    method transitables(unaCelda) {transitables.add(unaCelda) }
+    method enemigos(unEnemigo){ enemigosHab.add(unEnemigo) }
+    method quitarEnemigo(unEnemigo){ enemigosHab.remove(unEnemigo) }
+    method objetos(unObjeto) { objetos.add(unObjeto) }
     method quitarObjeto(unObjeto) {
         if (objetos.contains(unObjeto)) {
             objetos.remove(unObjeto)
         }
-    }
-
-    method puertas(unaPuerta) {
-        puertas.add(unaPuerta)
-    }
-    
-    method transitables(unaCelda) {
-        transitables.add(unaCelda)
     }
 
     method limpiar() {
@@ -50,11 +35,6 @@ class Habitacion {
         enemigosHab.clear()
         transitables.clear()
     }
-
-    method verificarCamillas() {}
-
-    method registrarNota(unaNota) {}
-
     method reiniciar() {
         puzzleResuelto = false 
 
@@ -63,6 +43,9 @@ class Habitacion {
         enemigosHab.clear()
         self.inicializar()
     }
+
+    method verificarCamillas() {}
+    method registrarNota(unaNota) {}
 
     method inicializar()
 }
@@ -78,30 +61,11 @@ object habitaciones {
         todas.forEach({h => h.inicializar()})
     }
 
-    method limpiar() {
-        todas.forEach({h => h.limpiar()})
-        enemigos.limpiar()
-    }
-
     method crearPuerta(unaHabitacion, x, y) {
         const puerta = new Puerta(habitacion = unaHabitacion, position = game.at(x, y))
         unaHabitacion.puertas(puerta)
         return puerta
     }
-
-    method crearPuertaBloqueada(unaHabitacion, x, y, habitacionQueDesbloquea) {
-        const puerta = new PuertaBloqueada(habitacion = unaHabitacion, position = game.at(x, y), habitacionQueDesbloquea = habitacionQueDesbloquea)
-        unaHabitacion.puertas(puerta)
-        return puerta
-    }
-
-    method crearParDePuertasBloqueada(unaHabitacion1, x1, y1, unaHabitacion2, x2, y2, habitacionQueDesbloquea) {
-        const puerta1 = self.crearPuertaBloqueada(unaHabitacion1, x1, y1, habitacionQueDesbloquea)
-        const puerta2 = self.crearPuertaBloqueada(unaHabitacion2, x2, y2, habitacionQueDesbloquea)
-        puerta1.otraPuerta(puerta2)
-        puerta2.otraPuerta(puerta1)
-    }
-
     method crearParDePuertas(unaHabitacion1, x1, y1, unaHabitacion2, x2, y2) {
         const puerta1 = self.crearPuerta(unaHabitacion1, x1, y1)
         const puerta2 = self.crearPuerta(unaHabitacion2, x2, y2)
@@ -109,6 +73,22 @@ object habitaciones {
         puerta2.otraPuerta(puerta1)
     }
 
+    method crearPuertaBloqueada(unaHabitacion, x, y, habitacionQueDesbloquea) {
+        const puerta = new PuertaBloqueada(habitacion = unaHabitacion, position = game.at(x, y), habitacionQueDesbloquea = habitacionQueDesbloquea)
+        unaHabitacion.puertas(puerta)
+        return puerta
+    }
+    method crearParDePuertasBloqueada(unaHabitacion1, x1, y1, unaHabitacion2, x2, y2, habitacionQueDesbloquea) {
+        const puerta1 = self.crearPuertaBloqueada(unaHabitacion1, x1, y1, habitacionQueDesbloquea)
+        const puerta2 = self.crearPuertaBloqueada(unaHabitacion2, x2, y2, habitacionQueDesbloquea)
+        puerta1.otraPuerta(puerta2)
+        puerta2.otraPuerta(puerta1)
+    }
+
+    method limpiar() {
+        todas.forEach({h => h.limpiar()})
+        enemigos.limpiar()
+    }
     method cargar(unaHabitacion, posicion) {
         personaje.habitacionActual(unaHabitacion)
         personaje.position(posicion)
@@ -125,6 +105,7 @@ object habitaciones {
 
 object dormitorio inherits Habitacion(image = "dormitorio.png") {
     override method posicionPJ() = game.at(7,5)
+
     override method reiniciar() {
         super()
         tallerMantenimiento.reiniciar()
@@ -133,7 +114,7 @@ object dormitorio inherits Habitacion(image = "dormitorio.png") {
         (4..18).forEach({ x => (1..11).forEach({ y => self.transitables(game.at(x,y)) }) })
         const silla = new Cargable(
             image = "silla.png",
-            position = game.at(10,5)
+            position = game.at(10,12)
         )
         const resorte = new Resorte(
             image = "cuadrado.png",
@@ -153,9 +134,7 @@ object dormitorio inherits Habitacion(image = "dormitorio.png") {
 object tallerMantenimiento inherits Habitacion(image = "taller.png") {
 
     override method inicializar() {
-
         enemigos.limpiar()
-
         (1..25).forEach({ x => (1..15).forEach({ y =>
 
             const esPared =
@@ -245,7 +224,7 @@ object pasilloHabitaciones inherits Habitacion(image = "pasillo.png") {
         const salidaFinal = new SalidaFinal(
             image = "cuadrado.png",
             position = game.at(12, 10),
-            llavesNecesarias = 0 //para pruebas mas rapido 
+            llavesNecesarias = 3 //para pruebas mas rapido 
         )
 
         self.objetos(salidaFinal)
