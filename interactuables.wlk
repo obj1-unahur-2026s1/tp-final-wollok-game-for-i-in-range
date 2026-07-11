@@ -11,6 +11,7 @@ class Interactuable {
     var property image
     var property position
     var property puedeUsarse = true
+    var property esResorte = false
 
     method interactuar()
 }
@@ -19,6 +20,7 @@ class Puerta inherits Interactuable (image = "cuadrado.png"){
     const property habitacion
     var property otraPuerta = null
     
+// cambiar
     override method interactuar() {
         if (personaje.habitacionActual().image() == habitacion.image()) {
             juego.cambiarHabitacion(otraPuerta.habitacion(), otraPuerta.position())
@@ -162,8 +164,7 @@ object brillo inherits Llave(image = "brillo.gif", position = game.at(13,1)){
         }
     }
 }
-class Resorte inherits Guardable{
-    const property esResorte = true
+class Resorte inherits Guardable(esResorte = true){
     
     override method interactuar(){
         self.image("resorte.png")

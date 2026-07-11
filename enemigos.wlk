@@ -21,6 +21,7 @@ class Enemigo {
 
     method esEnemigo() = true
 
+//agregar un movimiento o sonido cuando colisionan
     method tocar() {
         cordura.disminuir(20)
         registroEventos.fueAtacado()

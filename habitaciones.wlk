@@ -120,15 +120,13 @@ object dormitorio inherits Habitacion(image = "dormitorio.png") {
         (4..18).forEach({ x => (1..11).forEach({ y => self.transitables(game.at(x,y)) }) })
         const silla = new Cargable(
             image = "silla.png",
-            position = game.at(10,12)
+            position = game.at(12,10)
         )
         const resorte = new Resorte(
             image = "cuadrado.png",
             position = game.at(15,5)
         )
-        const marco = new Marco (
-            position = game.at(11,10)
-        )
+        const marco = new Marco ()
 
         self.objetos(silla)
         self.objetos(resorte)

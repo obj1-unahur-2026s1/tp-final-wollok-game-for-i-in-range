@@ -25,7 +25,7 @@ object personaje {
     }
 
     method inventario() = [ranura1, ranura2, ranura3]
-
+// ranura new class 
     method obtenerObjeto(unObjeto) {
         if (ranura1 == null) {
             ranura1 = unObjeto
