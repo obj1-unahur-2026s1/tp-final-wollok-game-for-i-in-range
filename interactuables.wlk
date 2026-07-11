@@ -38,6 +38,20 @@ class PuertaBloqueada inherits Puerta {
     }
 }
 
+class PuertaJefe inherits Puerta {
+    const property habitacionConLlaves
+
+    method llavesRequeridas() = habitacionConLlaves.llavesNecesarias() - 1
+
+    override method interactuar() {
+        if (personaje.llaves() >= self.llavesRequeridas()) {
+            super()
+        } else {
+            game.say(personaje, "Necesito " + self.llavesRequeridas() + " llaves para entrar aca")
+        }
+    }
+}
+
 class Cargable inherits Interactuable {
     override method interactuar() {
         position = personaje.position()
@@ -68,7 +82,7 @@ class Guardable inherits Interactuable {
 
 class PocionDeCordura inherits Guardable (image = "pocionDeCordura.png"){
     override method usar() {
-        cordura.aumentar(50)
+        cordura.aumentar(100)
         registroEventos.usoPocion()
 }
 }

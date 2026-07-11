@@ -54,3 +54,7 @@ Objetos interactuables:
 - Son 4 niveles y van apareciendo enemigos pasando cada nivel
 - Al completar el nivel 2 el cajon soltara una pocion de cordura para recargar la cordura.
 - Al completarlo te da una llave.
+
+# Habitación final
+- Se necesitan llaves iguales a las que se necesitan para la pantalla de victoria (llavesNecesarias) -1.
+- Se llega por la puerde derecha junto a exit (Por el pasillo).

@@ -116,7 +116,7 @@ object interfaz{
         game.addVisual(inventario)
         game.addVisual(iconoLlave)
         game.addVisual(contadorVisual)
-        // game.addVisual(textoCoordenadas)
+        game.addVisual(textoCoordenadas)
         game.addVisual(textoLlaves)
         game.addVisual(textoCordura)
 
@@ -130,7 +130,7 @@ object interfaz{
     method descargarUI() {
         game.removeVisual(textoCordura)
         game.removeVisual(contadorVisual)
-        // game.removeVisual(textoCoordenadas)
+        game.removeVisual(textoCoordenadas)
         game.removeVisual(botones)
         game.removeVisual(inventario)
         game.removeVisual(iconoLlave)

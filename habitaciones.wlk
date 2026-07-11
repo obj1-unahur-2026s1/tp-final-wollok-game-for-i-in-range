@@ -55,13 +55,14 @@ class Habitacion {
 }
 
 object habitaciones {
-    const todas = [dormitorio, tallerMantenimiento, pasilloHabitaciones, habitacionCamillas, archivoDelDirector]
+    const todas = [dormitorio, tallerMantenimiento, pasilloHabitaciones, habitacionCamillas, archivoDelDirector, salaDelJefe]
 
     method inicializar() {
         self.crearParDePuertas(dormitorio, 6, 6, tallerMantenimiento, 22, 4)
         self.crearParDePuertas(dormitorio, 5, 2, pasilloHabitaciones, 17, 4)
         self.crearParDePuertas(pasilloHabitaciones, 15, 7, habitacionCamillas, 4, 10)
         self.crearParDePuertas(pasilloHabitaciones, 10, 9, archivoDelDirector, 20, 9)
+        self.crearPuertaJefe(pasilloHabitaciones, 14, 9, salaDelJefe, 22, 2, pasilloHabitaciones)
         todas.forEach({h => h.inicializar()})
     }
 
@@ -87,6 +88,14 @@ object habitaciones {
         const puerta2 = self.crearPuertaBloqueada(unaHabitacion2, x2, y2, habitacionQueDesbloquea)
         puerta1.otraPuerta(puerta2)
         puerta2.otraPuerta(puerta1)
+    }
+
+    method crearPuertaJefe(habitacionOrigen, x1, y1, habitacionDestino, x2, y2, habitacionConLlaves) {
+        const puertaEntrada = new PuertaJefe(habitacion = habitacionOrigen, position = game.at(x1, y1), habitacionConLlaves = habitacionConLlaves)
+        const puertaSalida = self.crearPuerta(habitacionDestino, x2, y2)
+        habitacionOrigen.puertas(puertaEntrada)
+        puertaEntrada.otraPuerta(puertaSalida)
+        puertaSalida.otraPuerta(puertaEntrada)
     }
 
     method limpiar() {
@@ -204,6 +213,8 @@ object tallerMantenimiento inherits Habitacion(image = "taller.png") {
 object pasilloHabitaciones inherits Habitacion(image = "pasillo.png") {
     override method nombre() = "Pasillo de habitaciones"
 
+    var property llavesNecesarias = 1 //para pruebas mas rapido 
+
     override method inicializar() {
 
         const colisiones = [
@@ -230,7 +241,7 @@ object pasilloHabitaciones inherits Habitacion(image = "pasillo.png") {
         const salidaFinal = new SalidaFinal(
             image = "cuadrado.png",
             position = game.at(12, 10),
-            llavesNecesarias = 3 //para pruebas mas rapido 
+            llavesNecesarias = llavesNecesarias
         )
 
         self.objetos(salidaFinal)
@@ -490,5 +501,13 @@ object archivoDelDirector inherits Habitacion(image = "habitacionArchivo.png") {
         )
         self.objetos(llave)
         game.addVisual(llave)
+    }
+}
+
+object salaDelJefe inherits Habitacion(image = "bossSala.png") {
+    override method nombre() = "Sala del jefe"
+
+    override method inicializar() {
+        (2..22).forEach({ x => (2..12).forEach({ y => self.transitables(game.at(x,y)) }) })
     }
 }
