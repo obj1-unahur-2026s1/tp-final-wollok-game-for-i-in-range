@@ -68,7 +68,7 @@ class Guardable inherits Interactuable {
 
 class PocionDeCordura inherits Guardable (image = "pocionDeCordura.png"){
     override method usar() {
-        cordura.aumentar(100)
+        cordura.aumentar(50)
         registroEventos.usoPocion()
 }
 }
@@ -98,6 +98,9 @@ class Palanca inherits Interactuable (image = "interruptor.png"){
     var activada = false
 
     override method image() = if (activada) "interruptorActivado.png" else "interruptor.png"
+
+    method text() = numero.toString()
+    method textColor() = "FFFFFF"
 
     method activar() { activada = true }
     method desactivar() { activada = false }

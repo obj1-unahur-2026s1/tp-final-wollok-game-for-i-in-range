@@ -405,6 +405,7 @@ object archivoDelDirector inherits Habitacion(image = "habitacionArchivo.png") {
             self.agregarNotaAleatoria()
         } else if (ronda == 3) {
             self.aparecerEnemigoEn(game.at(19, 6))
+            self.aparecerEnemigoEn(game.at(19, 9))
             ronda = 4
             ordenCorrecto = self.ordenAlAzar()
             self.agregarNotaAleatoria()
@@ -433,6 +434,8 @@ object archivoDelDirector inherits Habitacion(image = "habitacionArchivo.png") {
     }
 
     method agregarNotaAleatoria() {
+        self.limpiarNotas()
+
         const posicionesValidas = transitables.filter({ c =>
             c.x() >= 2 and c.x() <= 22 and c.y() >= 2 and c.y() <= 9 and self.celdaLibre(c)
         })
@@ -441,6 +444,14 @@ object archivoDelDirector inherits Habitacion(image = "habitacionArchivo.png") {
         notasPropias.add(nota)
         self.objetos(nota)
         game.addVisual(nota)
+    }
+
+    method limpiarNotas() {
+        notasPropias.forEach({n =>
+            game.removeVisual(n)
+            self.quitarObjeto(n)
+        })
+        notasPropias.clear()
     }
 
     method aparecerEnemigoEn(unaPosicion) {
@@ -471,11 +482,7 @@ object archivoDelDirector inherits Habitacion(image = "habitacionArchivo.png") {
         })
         enemigosPropios.clear()
 
-        notasPropias.forEach({n =>
-            game.removeVisual(n)
-            self.quitarObjeto(n)
-        })
-        notasPropias.clear()
+        self.limpiarNotas()
 
         const llave = new Llave(
             image = "llave.png",
