@@ -1,5 +1,6 @@
 import cordura.*
 import personaje.*
+import eventos.*
 
 class Enemigo {
     var property position
@@ -22,6 +23,7 @@ class Enemigo {
 
     method tocar() {
         cordura.disminuir(20)
+        registroEventos.fueAtacado()
     }
 
     method mover() {

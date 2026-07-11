@@ -3,6 +3,8 @@ import personaje.*
 import interactuables.*
 import enemigos.*
 import juego.*
+import objetivos.*
+import eventos.*
 
 // clase habitacion
 class Habitacion {
@@ -12,6 +14,8 @@ class Habitacion {
     const property puertas = [] 
     const transitables = []
     var property puzzleResuelto = false
+
+    method nombre() = ""
 
     // comportamiento
     method esTransitable(celda) = transitables.contains(celda)
@@ -104,6 +108,8 @@ object habitaciones {
 }
 
 object dormitorio inherits Habitacion(image = "dormitorio.png") {
+    override method nombre() = "Dormitorio"
+
     override method posicionPJ() = game.at(7,5)
 
     override method reiniciar() {
@@ -132,6 +138,7 @@ object dormitorio inherits Habitacion(image = "dormitorio.png") {
 }
 
 object tallerMantenimiento inherits Habitacion(image = "taller.png") {
+    override method nombre() = "Taller de mantenimiento"
 
     override method inicializar() {
         enemigos.limpiar()
@@ -197,6 +204,7 @@ object tallerMantenimiento inherits Habitacion(image = "taller.png") {
 }
 
 object pasilloHabitaciones inherits Habitacion(image = "pasillo.png") {
+    override method nombre() = "Pasillo de habitaciones"
 
     override method inicializar() {
 
@@ -232,6 +240,7 @@ object pasilloHabitaciones inherits Habitacion(image = "pasillo.png") {
 }
 
 object habitacionCamillas inherits Habitacion(image = "habitacionCamillas.png") {
+    override method nombre() = "Habitación de camillas"
 
     override method verificarCamillas(){
         if (puzzleResuelto) {
@@ -243,6 +252,10 @@ object habitacionCamillas inherits Habitacion(image = "habitacionCamillas.png") 
 
         if (camilla1 and camilla2 and camilla3) {
             puzzleResuelto = true
+
+            objetivos.completarCamillas()
+            registroEventos.completoCamillas()
+
             personaje.sumarLlave()
             const pocion = new PocionDeCordura(
                 image = "pocionDeCordura.png",
@@ -287,6 +300,7 @@ object habitacionCamillas inherits Habitacion(image = "habitacionCamillas.png") 
 }
 
 object archivoDelDirector inherits Habitacion(image = "habitacionArchivo.png") {
+    override method nombre() = "Archivo del director"
 
     var ronda = 1
     var progreso = 0
@@ -448,6 +462,9 @@ object archivoDelDirector inherits Habitacion(image = "habitacionArchivo.png") {
 
     method abrirRecompensaFinal() {
         puzzleResuelto = true
+
+        objetivos.completarArchivo()
+        registroEventos.completoArchivo()
 
         enemigosPropios.forEach({e =>
             game.removeVisual(e)

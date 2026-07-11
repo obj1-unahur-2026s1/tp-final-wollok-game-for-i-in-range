@@ -1,6 +1,7 @@
 import pantallas.*
 import personaje.*
 import juego.*
+import diario.*
 
 object controles {
 
@@ -30,6 +31,24 @@ object controles {
                 } else {
                     game.removeVisual(reglas)
                 }
+            }
+        })
+
+        keyboard.j().onPressDo({
+            if (juego.juegoIniciado()) {
+                diario.alternar()
+            }
+        })
+        
+        keyboard.a().onPressDo({
+            if (juego.juegoIniciado() and diario.abierto()) {
+                diario.paginaAnterior()
+            }
+        })
+        
+        keyboard.d().onPressDo({
+            if (juego.juegoIniciado() and diario.abierto()) {
+                diario.siguientePagina()
             }
         })
 

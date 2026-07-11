@@ -3,6 +3,9 @@ import juego.*
 import personaje.*
 import pantallas.*
 import cordura.*
+import eventos.*
+import narrador.*
+import objetivos.*
 
 class Interactuable {
     var property image
@@ -22,6 +25,7 @@ class Puerta inherits Interactuable (image = "cuadrado.png"){
         }
     } 
 }
+
 class PuertaBloqueada inherits Puerta {
     const property habitacionQueDesbloquea
 
@@ -38,7 +42,6 @@ class Cargable inherits Interactuable {
         personaje.carga(self)
     }
 }
-
 
 class Guardable inherits Interactuable {
     var property ranura = null
@@ -60,12 +63,13 @@ class Guardable inherits Interactuable {
 
     method usar() {}
 }
+
 class PocionDeCordura inherits Guardable (image = "pocionDeCordura.png"){
     override method usar() {
         cordura.aumentar(100)
-    }
+        registroEventos.usoPocion()
 }
-
+}
 
 class CargableRevelador inherits Cargable {
 
@@ -85,7 +89,6 @@ class CargableRevelador inherits Cargable {
     }
 }
 
-
 class Palanca inherits Interactuable (image = "interruptor.png"){
 
     const property numero
@@ -101,7 +104,6 @@ class Palanca inherits Interactuable (image = "interruptor.png"){
         puzzle.activarPalanca(self)
     }
 }
-
 
 class Nota inherits Interactuable (image = "papel.png"){
     var property orden
@@ -128,15 +130,15 @@ class Nota inherits Interactuable (image = "papel.png"){
     }
 }
 
-
 class Llave inherits Interactuable (image = "llave.png"){
     override method interactuar() {
         personaje.sumarLlave()
+        registroEventos.encontroLlave()
+
         game.removeVisual(self)
         personaje.habitacionActual().quitarObjeto(self)
     }
 }
-
 
 class SalidaFinal inherits Interactuable {
     const property llavesNecesarias
@@ -153,6 +155,8 @@ object brillo inherits Llave(image = "brillo.gif", position = game.at(13,1)){
         if(personaje.inventario().any({o => o != null and o.esResorte()})){
             const resorte = personaje.inventario().find({o => o.esResorte()})
             super()
+            objetivos.completarTaller()
+            registroEventos.completoTaller()
             resorte.puedeUsarse(true)
             personaje.usarRanura(resorte.ranura())
         }
@@ -167,6 +171,7 @@ class Resorte inherits Guardable{
         self.puedeUsarse(false)
     }
 }
+
 class Marco inherits Interactuable(image = "cuadrado.png", position = game.at(12,11)){
     const ventana = new Ventana()
     override method interactuar() {

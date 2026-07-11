@@ -1,4 +1,5 @@
 import cordura.*
+import estadisticas.*
 
 object personaje {
     var property position = game.at(6,3)
@@ -87,24 +88,28 @@ object personaje {
         if (self.puedeCaminar(position.right(1))) {
             position = position.right(1)
             self.actualizarPosicionCarga()
+            estadisticas.sumarPaso()
         }
     } 
     method caminarIzquierda() {
         if (self.puedeCaminar(position.left(1))) {
             position = position.left(1)
             self.actualizarPosicionCarga()
+            estadisticas.sumarPaso()
         }
     }
     method caminarArriba() {
         if (self.puedeCaminar(position.up(1))) { 
             position = position.up(1) 
             self.actualizarPosicionCarga()
+            estadisticas.sumarPaso()
         }
     }
     method caminarAbajo() {
         if (self.puedeCaminar(position.down(1))) {
             position = position.down(1) 
             self.actualizarPosicionCarga()
+            estadisticas.sumarPaso()
         }
     }
     

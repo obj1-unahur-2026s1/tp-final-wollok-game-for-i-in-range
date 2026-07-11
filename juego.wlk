@@ -6,6 +6,9 @@ import personaje.*
 import coordenadas.*
 import cordura.*
 import enemigos.*
+import estadisticas.*
+import eventos.*
+import diario.*
 
 // objeto juego
 object juego{
@@ -50,6 +53,9 @@ object juego{
         cordura.reiniciar()
         historia.reiniciar()
 
+        estadisticas.reiniciar()
+        registroEventos.limpiar()
+
         juegoIniciado = false
         ticksConfigurados = false
 
@@ -58,23 +64,31 @@ object juego{
 
 // metodo que reinicia la habitacion actual
     method reiniciarHabitacion() {
+        estadisticas.sumarReinicioHabitacion()
+        
+        registroEventos.reinicioHabitacion()
+        
         personaje.habitacionActual().reiniciar()
         personaje.limpiar()
-
+        
         self.cambiarHabitacion(
             personaje.habitacionActual(),
             personaje.habitacionActual().posicionPJ()
-        )
-    }
-
+            )
+}
+    
     method cambiarHabitacion(unaHabitacion, posicion){
         self.descargarHabitacionActual()
 
         habitaciones.cargar(
             unaHabitacion,
             posicion
-        )
-
+            )
+            
+        registroEventos.entroHabitacion(
+            unaHabitacion.nombre()
+            )
+        
         interfaz.reiniciarUI()
     }
 
