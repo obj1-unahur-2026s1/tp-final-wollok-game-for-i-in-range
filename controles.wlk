@@ -9,6 +9,8 @@ object controles {
         keyboard.enter().onPressDo({ 
             if (game.hasVisual(pantallaVictoria)){
                 game.removeVisual(pantallaVictoria)
+            } else if(game.hasVisual(gameOver)){
+                game.removeVisual(gameOver)
             } else if(not juego.juegoIniciado()){
                 historia.narrarHistoria()
             }
@@ -46,14 +48,18 @@ object controles {
             }
         })
 
-        keyboard.i().onPressDo({ if (not popUp.estasSeguro()) {
+        keyboard.i().onPressDo({ 
+            if(juego.juegoIniciado()){
+                if (not popUp.estasSeguro()) {
                     game.addVisual(popUp)
                     popUp.estasSeguro(true)
                 } else {
                     popUp.estasSeguro(false)
                     game.removeVisual(popUp)
                     juego.reiniciarJuegoCompleto()
-                }})
+                }
+            }
+            })
 
         keyboard.e().onPressDo({
             if (personaje.estaCargando()) {

@@ -1,7 +1,7 @@
 import pantallas.*
 import personaje.*
 object cordura {
-    var property nivel = 100
+    var property nivel = 10
     
     method disminuir(cantidad) { 
         nivel -= cantidad 

@@ -49,10 +49,8 @@ object popUp inherits Pantalla(image = "popUp.png"){
 object reglas inherits Pantalla(image = "controles.png"){}
 object gameOver inherits Pantalla(image = "gameOver.png"){
     method perder(){
-        if (not game.hasVisual(self)){
-            self.mostrarGameOver()
-        }
-
+        juego.reiniciarJuegoCompleto()
+        self.mostrarGameOver()
     }
     method mostrarGameOver(){
         game.removeVisual(personaje)

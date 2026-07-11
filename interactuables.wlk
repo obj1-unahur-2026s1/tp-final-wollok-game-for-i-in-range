@@ -5,27 +5,24 @@ import pantallas.*
 import cordura.*
 
 class Interactuable {
+    var property image
     var property position
+    var property puedeUsarse = true
+
     method interactuar()
 }
 
-class Puerta inherits Interactuable {
-
+class Puerta inherits Interactuable (image = "cuadrado.png"){
     const property habitacion
     var property otraPuerta = null
     
-    method image() = "cuadrado.png"
-
     override method interactuar() {
         if (personaje.habitacionActual().image() == habitacion.image()) {
             juego.cambiarHabitacion(otraPuerta.habitacion(), otraPuerta.position())
         }
     } 
 }
-
-
 class PuertaBloqueada inherits Puerta {
-
     const property habitacionQueDesbloquea
 
     override method interactuar() {
@@ -35,11 +32,7 @@ class PuertaBloqueada inherits Puerta {
     }
 }
 
-
 class Cargable inherits Interactuable {
-
-    const property image
-
     override method interactuar() {
         position = personaje.position()
         personaje.carga(self)
@@ -48,10 +41,10 @@ class Cargable inherits Interactuable {
 
 
 class Guardable inherits Interactuable {
-
-    var property image
     var property ranura = null
-    var property puedeUsarse = true
+    
+    method guardarEnRanura(unaRanura) { ranura = unaRanura }
+    method sacarDeInventario() { ranura = null }
 
     override method position() {
         if (ranura == null) {
@@ -60,20 +53,14 @@ class Guardable inherits Interactuable {
             return inventario.posicionRanura(ranura)
         }
     }
-
     override method interactuar() {
         if (not personaje.inventario().contains(self))
             personaje.obtenerObjeto(self)
     }
 
-    method guardarEnRanura(unaRanura) { ranura = unaRanura }
-
-    method sacarDeInventario() { ranura = null }
-
     method usar() {}
 }
-class PocionDeCordura inherits Guardable {
-
+class PocionDeCordura inherits Guardable (image = "pocionDeCordura.png"){
     override method usar() {
         cordura.aumentar(100)
     }
@@ -99,32 +86,25 @@ class CargableRevelador inherits Cargable {
 }
 
 
-class Palanca inherits Interactuable {
+class Palanca inherits Interactuable (image = "interruptor.png"){
 
     const property numero
     const property puzzle
     var activada = false
 
-    method image() {
-        if (activada) return "interruptorActivado.png"
-        else return "interruptor.png"
-    }
+    override method image() = if (activada) "interruptorActivado.png" else "interruptor.png"
+
+    method activar() { activada = true }
+    method desactivar() { activada = false }
 
     override method interactuar() {
         puzzle.activarPalanca(self)
     }
-
-    method activar() { activada = true }
-
-    method desactivar() { activada = false }
 }
 
 
-class Nota inherits Interactuable {
-
+class Nota inherits Interactuable (image = "papel.png"){
     var property orden
-
-    method image() = "papel.png"
 
     override method interactuar() {
         if (game.hasVisual(papelDeCercaVisual)) {
@@ -149,10 +129,7 @@ class Nota inherits Interactuable {
 }
 
 
-class Llave inherits Interactuable {
-
-    const property image
-
+class Llave inherits Interactuable (image = "llave.png"){
     override method interactuar() {
         personaje.sumarLlave()
         game.removeVisual(self)
@@ -162,8 +139,6 @@ class Llave inherits Interactuable {
 
 
 class SalidaFinal inherits Interactuable {
-
-    const property image
     const property llavesNecesarias
 
     override method interactuar() {
@@ -190,5 +165,27 @@ class Resorte inherits Guardable{
         self.image("resorte.png")
         super()
         self.puedeUsarse(false)
+    }
+}
+class Marco inherits Interactuable(image = "cuadrado.png", position = game.at(12,11)){
+    const ventana = new Ventana()
+    override method interactuar() {
+        if(game.hasVisual(ventana)){
+            ventana.interactuar()
+        } else {
+            game.addVisual(ventana)
+        }
+    }
+}
+
+class Ventana inherits Interactuable(image = "ventana2.png", position = game.at(0,0)){
+    const property pocion = new PocionDeCordura(image = "pocionDeCordura.png", position = null)
+    override method interactuar(){
+        if(puedeUsarse){
+            puedeUsarse = false
+            personaje.obtenerObjeto(pocion)
+        }
+        game.removeVisual(self)
+        self.image("ventana.png")
     }
 }

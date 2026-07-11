@@ -12,28 +12,29 @@ object juego{
     var property juegoIniciado = false
     var ticksConfigurados = false
 
+    method cargar(){
+        game.cellSize(64)
+        game.width(25)
+        game.height(15)
+
+        self.iniciar()
+    }
     method iniciar() {
         game.addVisual(inicio)
         habitaciones.inicializar()
         controles.iniciarControles()
     }
 
-
     method empezar(){
-
         if (juegoIniciado) {
-
             habitaciones.cargar(dormitorio, game.at(7,5))
-
             interfaz.cargarUI()
 
             if (not ticksConfigurados) {
                 ticksConfigurados = true
-
                 game.onTick(2000, "cordura", {
                     cordura.disminuir(1)
                 })
-
                 game.onTick(200, "enemigos", {
                     enemigos.moverUno()
                 })

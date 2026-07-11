@@ -139,10 +139,14 @@ object dormitorio inherits Habitacion(image = "dormitorio.png") {
             image = "cuadrado.png",
             position = game.at(15,5)
         )
+        const marco = new Marco (
+            position = game.at(11,10)
+        )
 
         self.objetos(silla)
         self.objetos(resorte)
         self.objetos(brillo)
+        self.objetos(marco)
     }
 }
 

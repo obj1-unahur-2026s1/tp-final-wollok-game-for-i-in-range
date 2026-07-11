@@ -1,11 +1,7 @@
 import juego.*
 
 program asylum {
-    game.cellSize(64)
-    game.width(25)
-    game.height(15)
-
-    juego.iniciar()
+    juego.cargar()
     game.start()
 }
 
