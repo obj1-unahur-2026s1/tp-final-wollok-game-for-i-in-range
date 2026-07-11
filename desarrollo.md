@@ -4,7 +4,6 @@
 # Registro de Bugs
 - En el game over registra todas las teclas
 - Al reiniciar la habitacion se reinician todos los objetos incluso los obtenidos en otra habitacion (aunque sino se duplican los elementos)
-- El resorte del dormitorio se puede usar en la nada, sin agarrar la llave 
 
 # Pantallas de Historia
 - 3 Diarios de noticias: creacion del asilo, internos y noticia de asesinato.
