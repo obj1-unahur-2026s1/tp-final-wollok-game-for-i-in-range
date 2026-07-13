@@ -6,6 +6,7 @@ import cordura.*
 import eventos.*
 import narrador.*
 import objetivos.*
+import mensajes.*
 
 class Interactuable {
     var property image
@@ -84,6 +85,7 @@ class PocionDeCordura inherits Guardable (image = "pocionDeCordura.png"){
     override method usar() {
         cordura.aumentar(100)
         registroEventos.usoPocion()
+        mensajes.mostrar(mensajePocionConsumida)
 }
 }
 
@@ -154,6 +156,22 @@ class Llave inherits Interactuable (image = "llave.png"){
         personaje.sumarLlave()
         registroEventos.encontroLlave()
 
+    if (personaje.llaves() == 1){
+        mensajes.mostrar(mensajeLlave1)
+    }
+
+    if (personaje.llaves() == 2){
+        mensajes.mostrar(mensajeLlave2)
+    }
+
+    if (personaje.llaves() == 3){
+        mensajes.mostrar(mensajeLlave3)
+    }
+
+    if (personaje.llaves() == 4){
+        mensajes.mostrar(mensajeLlave4)
+    }
+
         game.removeVisual(self)
         personaje.habitacionActual().quitarObjeto(self)
     }
@@ -207,6 +225,7 @@ class Ventana inherits Interactuable(image = "ventana2.png", position = game.at(
         if(puedeUsarse){
             puedeUsarse = false
             personaje.obtenerObjeto(pocion)
+            mensajes.mostrar(mensajePocionEncontrada)
         }
         game.removeVisual(self)
         self.image("ventana.png")

@@ -1,5 +1,6 @@
 import cordura.*
 import estadisticas.*
+import mensajes.*
 
 object personaje {
     var property position = game.at(6,3)
@@ -89,6 +90,7 @@ object personaje {
             position = position.right(1)
             self.actualizarPosicionCarga()
             estadisticas.sumarPaso()
+            mensajes.ocultar()
         }
     } 
     method caminarIzquierda() {
@@ -96,6 +98,7 @@ object personaje {
             position = position.left(1)
             self.actualizarPosicionCarga()
             estadisticas.sumarPaso()
+            mensajes.ocultar()
         }
     }
     method caminarArriba() {
@@ -103,6 +106,7 @@ object personaje {
             position = position.up(1) 
             self.actualizarPosicionCarga()
             estadisticas.sumarPaso()
+            mensajes.ocultar()
         }
     }
     method caminarAbajo() {
@@ -110,6 +114,7 @@ object personaje {
             position = position.down(1) 
             self.actualizarPosicionCarga()
             estadisticas.sumarPaso()
+            mensajes.ocultar()
         }
     }
     
