@@ -2,6 +2,7 @@ import cordura.*
 import personaje.*
 import eventos.*
 import mensajes.*
+import sonidos.*
 
 class Enemigo {
     var property position
@@ -26,6 +27,7 @@ class Enemigo {
     method tocar() {
         cordura.disminuir(20)
         registroEventos.fueAtacado()
+        sonidos.golpe()
         mensajes.mostrar(mensajeEnemigo)
     }
 
@@ -70,7 +72,6 @@ class Enemigo {
 
 
     object enemigos {
-
         const enemigos = []
         var property turno = 0
 

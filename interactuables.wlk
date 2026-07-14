@@ -7,6 +7,7 @@ import eventos.*
 import narrador.*
 import objetivos.*
 import mensajes.*
+import sonidos.*
 
 class Interactuable {
     var property image
@@ -81,12 +82,18 @@ class Guardable inherits Interactuable {
     method usar() {}
 }
 
-class PocionDeCordura inherits Guardable (image = "pocionDeCordura.png"){
+class PocionDeCordura inherits Guardable (image = "pocionDeCordura.png") {
+    override method interactuar() {
+        super()
+        sonidos.pocionEncontrada()
+        mensajes.mostrar(mensajePocionEncontrada)
+    }
+
     override method usar() {
         cordura.aumentar(100)
         registroEventos.usoPocion()
         mensajes.mostrar(mensajePocionConsumida)
-}
+    }
 }
 
 class CargableRevelador inherits Cargable {
@@ -155,22 +162,9 @@ class Llave inherits Interactuable (image = "llave.png"){
     override method interactuar() {
         personaje.sumarLlave()
         registroEventos.encontroLlave()
-
-    if (personaje.llaves() == 1){
-        mensajes.mostrar(mensajeLlave1)
-    }
-
-    if (personaje.llaves() == 2){
-        mensajes.mostrar(mensajeLlave2)
-    }
-
-    if (personaje.llaves() == 3){
-        mensajes.mostrar(mensajeLlave3)
-    }
-
-    if (personaje.llaves() == 4){
-        mensajes.mostrar(mensajeLlave4)
-    }
+        
+        sonidos.llave()
+        mensajes.mostrar(mensajeLlave)
 
         game.removeVisual(self)
         personaje.habitacionActual().quitarObjeto(self)

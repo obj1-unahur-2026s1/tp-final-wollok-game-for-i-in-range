@@ -18,31 +18,27 @@ object mensajes {
     }
 }
 
-object mensajeLlave1 {
-    const property image = "llave1.png"
-    method position() = game.at(0, -5)
+object mensajeLlave {
+    const property image = "llave2.png"
+    method position() = game.at(0,-6)
 }
 
-object mensajeLlave2 inherits Pantalla(
-    image = "llave2.png"
-) {}
+object mensajePocionEncontrada {
+    const property image = "pocionEncontrada.png"
+    method position() = game.at(0,-6)
+}
 
-object mensajeLlave3 inherits Pantalla(
-    image = "llave3.png"
-) {}
+object mensajePocionConsumida {
+    const property image = "pocionConsumida.png"
+    method position() = game.at(0,-6)
+}
 
-object mensajeLlave4 inherits Pantalla(
-    image = "llave4.png"
-) {}
+object mensajeEnemigo {
+    const property image = "golpe.png"
+    method position() = game.at(0,-6)
+}
 
-object mensajePocionEncontrada inherits Pantalla(
-    image = "pocionEncontrada.png"
-) {}
-
-object mensajePocionConsumida inherits Pantalla(
-    image = "pocionConsumida.png"
-) {}
-
-object mensajeEnemigo inherits Pantalla(
-    image = "enemigo.png"
-) {}
+object mensajePuerta {
+    const property image = "puertaDesbloqueada.png"
+    method position() = game.at(0,-6)
+}

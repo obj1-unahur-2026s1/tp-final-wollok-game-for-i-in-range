@@ -5,6 +5,8 @@ import enemigos.*
 import juego.*
 import objetivos.*
 import eventos.*
+import sonidos.*
+import mensajes.*
 
 // clase habitacion
 class Habitacion {
@@ -262,6 +264,9 @@ object habitacionCamillas inherits Habitacion(image = "habitacionCamillas.png") 
         if (camilla1 and camilla2 and camilla3) {
             puzzleResuelto = true
 
+            sonidos.puerta()
+            mensajes.mostrar(mensajePuerta)
+            
             objetivos.completarCamillas()
             registroEventos.completoCamillas()
 
@@ -482,6 +487,9 @@ object archivoDelDirector inherits Habitacion(image = "habitacionArchivo.png") {
 
     method abrirRecompensaFinal() {
         puzzleResuelto = true
+
+        sonidos.puerta()
+        mensajes.mostrar(mensajePuerta)
 
         objetivos.completarArchivo()
         registroEventos.completoArchivo()
