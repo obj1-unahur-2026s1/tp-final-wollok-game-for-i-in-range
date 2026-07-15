@@ -25,6 +25,13 @@ object personaje {
         cordura.nivel(100)
     }
 
+    method limpiarInventario() {
+        ranura1 = null
+        ranura2 = null
+        ranura3 = null
+        carga = null
+    }
+
     method inventario() = [ranura1, ranura2, ranura3]
 // ranura new class 
     method obtenerObjeto(unObjeto) {

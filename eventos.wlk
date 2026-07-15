@@ -57,4 +57,8 @@ object registroEventos {
     method completoArchivo() {
         self.agregar("Superé el archivo del director. Ya casi puedo escapar.")
     }
+
+    method completoSalaJefe() {
+        self.agregar("Reconstruí la escena del crimen. Ahora sé lo que pasó aquí.")
+    }
 }

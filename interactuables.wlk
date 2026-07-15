@@ -158,6 +158,30 @@ class Nota inherits Interactuable (image = "papel.png"){
     }
 }
 
+class FotoEscena inherits Interactuable (image = "foto.png"){
+    const property marcas = []
+
+    override method interactuar() {
+        if (game.hasVisual(fotoEscenaVisual)) {
+            self.cerrar()
+        } else {
+            self.abrir()
+        }
+    }
+
+    method abrir() {
+        game.addVisual(oscurecedorVisual)
+        game.addVisual(fotoEscenaVisual)
+        marcas.forEach({ m => game.addVisual(m) })
+    }
+
+    method cerrar() {
+        game.removeVisual(oscurecedorVisual)
+        game.removeVisual(fotoEscenaVisual)
+        marcas.forEach({ m => game.removeVisual(m) })
+    }
+}
+
 class Llave inherits Interactuable (image = "llave.png"){
     override method interactuar() {
         personaje.sumarLlave()
@@ -177,6 +201,9 @@ class SalidaFinal inherits Interactuable {
     override method interactuar() {
         if (personaje.llaves() >= llavesNecesarias) {
             juego.finalizarConVictoria()
+        } else {
+            const faltantes = llavesNecesarias - personaje.llaves()
+            game.say(personaje, "Me faltan " + faltantes + " llaves para escapar")
         }
     }
 }

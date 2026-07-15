@@ -55,6 +55,6 @@ Objetos interactuables:
 - Al completar el nivel 2 el cajon soltara una pocion de cordura para recargar la cordura.
 - Al completarlo te da una llave.
 
-# Habitación final
-- Se necesitan llaves iguales a las que se necesitan para la pantalla de victoria (llavesNecesarias) -1.
-- Se llega por la puerde derecha junto a exit (Por el pasillo).
+# Habitación crimen
+- Es un puzzle sencillo, miras la fotografia y te dice el orden para poner los items.
+- El orden es aleatorio, y te da una llava.

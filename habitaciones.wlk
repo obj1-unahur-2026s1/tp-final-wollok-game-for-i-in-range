@@ -57,14 +57,14 @@ class Habitacion {
 }
 
 object habitaciones {
-    const todas = [dormitorio, tallerMantenimiento, pasilloHabitaciones, habitacionCamillas, archivoDelDirector, salaDelJefe]
+    const todas = [dormitorio, tallerMantenimiento, pasilloHabitaciones, habitacionCamillas, archivoDelDirector, puzzleCrimen]
 
     method inicializar() {
         self.crearParDePuertas(dormitorio, 6, 6, tallerMantenimiento, 22, 4)
         self.crearParDePuertas(dormitorio, 5, 2, pasilloHabitaciones, 17, 4)
         self.crearParDePuertas(pasilloHabitaciones, 15, 7, habitacionCamillas, 4, 10)
         self.crearParDePuertas(pasilloHabitaciones, 10, 9, archivoDelDirector, 20, 9)
-        self.crearPuertaJefe(pasilloHabitaciones, 14, 9, salaDelJefe, 22, 2, pasilloHabitaciones)
+        self.crearPuertaJefe(pasilloHabitaciones, 14, 9, puzzleCrimen, 22, 2, pasilloHabitaciones)
         todas.forEach({h => h.inicializar()})
     }
 
@@ -168,26 +168,18 @@ object tallerMantenimiento inherits Habitacion(image = "taller.png") {
 
         })})
 
-        const enemigo1 = new Enemigo(
-            position = game.at(13,5),
-            imageNormal = "enemigo1.png",
-            imageEspaldas = "enemigo1DeEspaldas.png",
-            habitacion = self
-        )
+        const posicionesEnemigos = [game.at(13,5), game.at(10,5), game.at(7,5)]
 
-        const enemigo2 = new Enemigo(
-            position = game.at(10,5),
-            imageNormal = "enemigo1.png",
-            imageEspaldas = "enemigo1DeEspaldas.png",
-            habitacion = self
-        )
-
-        const enemigo3 = new Enemigo(
-            position = game.at(7,5),
-            imageNormal = "enemigo1.png",
-            imageEspaldas = "enemigo1DeEspaldas.png",
-            habitacion = self
-        )
+        posicionesEnemigos.forEach({ p =>
+            const enemigo = new Enemigo(
+                position = p,
+                imageNormal = "enemigo1.png",
+                imageEspaldas = "enemigo1DeEspaldas.png",
+                habitacion = self
+            )
+            self.enemigos(enemigo)
+            enemigos.agregar(enemigo)
+        })
 
         const pocion = new PocionDeCordura(
             image = "pocionDeCordura.png",
@@ -199,16 +191,8 @@ object tallerMantenimiento inherits Habitacion(image = "taller.png") {
             position = game.at(3, 4)
         )
 
-        self.enemigos(enemigo1)
-        self.enemigos(enemigo2)
-        self.enemigos(enemigo3)
         self.objetos(pocion)
         self.objetos(llave)
-
-
-        enemigos.agregar(enemigo1)
-        enemigos.agregar(enemigo2)
-        enemigos.agregar(enemigo3)
     }
 }
 
@@ -512,10 +496,84 @@ object archivoDelDirector inherits Habitacion(image = "habitacionArchivo.png") {
     }
 }
 
-object salaDelJefe inherits Habitacion(image = "bossSala.png") {
-    override method nombre() = "Sala del jefe"
+object puzzleCrimen inherits Habitacion(image = "bossSala.png") {
+    override method nombre() = "Puzzle del crimen"
+
+    var asignacion = []
+    var moneda = null
+    var sombrero = null
+    var cuchilloObj = null
+    var pistola = null
+
+    method posicionesAlAzar() {
+        const disponibles = [game.at(9,6), game.at(11,6), game.at(13,6), game.at(15,6)]
+        const resultado = []
+        self.completarPosiciones(disponibles, resultado)
+        return resultado
+    }
+
+    method completarPosiciones(disponibles, resultado) {
+        if (not disponibles.isEmpty()) {
+            const elegida = disponibles.anyOne()
+            resultado.add(elegida)
+            disponibles.remove(elegida)
+            self.completarPosiciones(disponibles, resultado)
+        }
+    }
+
+    override method verificarCamillas() {
+        if (puzzleResuelto) {
+            return null
+        }
+
+        const monedaUbicada = moneda.position() == asignacion.get(0)
+        const sombreroUbicado = sombrero.position() == asignacion.get(1)
+        const cuchilloUbicado = cuchilloObj.position() == asignacion.get(2)
+        const pistolaUbicada = pistola.position() == asignacion.get(3)
+
+        if (monedaUbicada and sombreroUbicado and cuchilloUbicado and pistolaUbicada) {
+            puzzleResuelto = true
+
+            sonidos.puerta()
+            mensajes.mostrar(mensajePuerta)
+
+            objetivos.completarSalaJefe()
+            registroEventos.completoSalaJefe()
+
+            const llave = new Llave(
+                image = "llave.png",
+                position = game.at(12, 2)
+            )
+            self.objetos(llave)
+            game.addVisual(llave)
+        }
+        return null
+    }
 
     override method inicializar() {
         (2..22).forEach({ x => (2..12).forEach({ y => self.transitables(game.at(x,y)) }) })
+
+        asignacion = self.posicionesAlAzar()
+
+        moneda = new Cargable(image = "monedaPista.png", position = game.at(20, 6))
+        sombrero = new Cargable(image = "sombreroPista.png", position = game.at(17, 9))
+        cuchilloObj = new Cargable(image = "cuchillo.png", position = game.at(10, 9))
+        pistola = new Cargable(image = "pistola.png", position = game.at(5, 6))
+
+        const foto = new FotoEscena(
+            position = game.at(7, 9),
+            marcas = [
+                new Pantalla(image = "monedaPista.png", position = asignacion.get(0)),
+                new Pantalla(image = "sombreroPista.png", position = asignacion.get(1)),
+                new Pantalla(image = "cuchillo.png", position = asignacion.get(2)),
+                new Pantalla(image = "pistola.png", position = asignacion.get(3))
+            ]
+        )
+
+        self.objetos(foto)
+        self.objetos(moneda)
+        self.objetos(sombrero)
+        self.objetos(cuchilloObj)
+        self.objetos(pistola)
     }
 }

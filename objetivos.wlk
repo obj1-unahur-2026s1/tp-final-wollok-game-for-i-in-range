@@ -4,6 +4,7 @@ object objetivos {
     var property tallerCompletado = false
     var property camillasCompletado = false
     var property archivoCompletado = false
+    var property salaJefeCompletado = false
 
     method completarTaller() {
         tallerCompletado = true
@@ -17,10 +18,15 @@ object objetivos {
         archivoCompletado = true
     }
 
+    method completarSalaJefe() {
+        salaJefeCompletado = true
+    }
+
     method reiniciar() {
         tallerCompletado = false
         camillasCompletado = false
         archivoCompletado = false
+        salaJefeCompletado = false
     }
 
     method texto() {
@@ -42,10 +48,10 @@ object objetivos {
         else
             texto += "☐ Superar el archivo del director.\n"
 
-        if (personaje.llaves() >= 3)
-            texto += "☑ Conseguir las tres llaves.\n"
+        if (salaJefeCompletado)
+            texto += "☑ Reconstruir la escena del crimen.\n"
         else
-            texto += "☐ Conseguir las tres llaves.\n"
+            texto += "☐ Reconstruir la escena del crimen.\n"
 
         texto += "☐ Escapar del asilo."
 

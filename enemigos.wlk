@@ -72,43 +72,43 @@ class Enemigo {
 
 
     object enemigos {
-        const enemigos = []
+        const listaEnemigos = []
         var property turno = 0
 
         method agregar(unEnemigo) {
-            enemigos.add(unEnemigo)
+            listaEnemigos.add(unEnemigo)
         }
 
         method limpiar() {
-            enemigos.clear()
+            listaEnemigos.clear()
             turno = 0
         }
 
-        method contiene(unElemento) = enemigos.contains(unElemento)
+        method contiene(unElemento) = listaEnemigos.contains(unElemento)
 
         method quitar(unEnemigo) {
-            enemigos.remove(unEnemigo)
-            if (turno >= enemigos.size()) {
+            listaEnemigos.remove(unEnemigo)
+            if (turno >= listaEnemigos.size()) {
                 turno = 0
             }
         }
 
         method moverUno() {
-            if (enemigos.size() > 0) {
+            if (listaEnemigos.size() > 0) {
 
-                if (turno >= enemigos.size()) {
+                if (turno >= listaEnemigos.size()) {
                     turno = 0
                 }
 
-                enemigos.get(turno).mover()
+                listaEnemigos.get(turno).mover()
 
                 turno = turno + 1
 
-                if (turno >= enemigos.size()) {
+                if (turno >= listaEnemigos.size()) {
                     turno = 0
                 }
             }
 
-            enemigos.forEach({e => e.chequearColision()})
+            listaEnemigos.forEach({e => e.chequearColision()})
         }
     }

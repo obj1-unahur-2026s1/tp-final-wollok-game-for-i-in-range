@@ -60,6 +60,7 @@ object gameOver inherits Pantalla(image = "gameOver.png"){
 object pantallaVictoria inherits Pantalla(image = "pantallaVictoria.png"){}
 object papelDeCercaVisual inherits Pantalla(image = "papelDeCerca.png"){}
 object oscurecedorVisual inherits Pantalla(image = "oscurecedor.png"){}
+object fotoEscenaVisual inherits Pantalla(image = "fotoEscenaCrimen.png"){}
 object textoOrdenPalancas {
     var property orden = []
     method position() = game.at(11, 7)
