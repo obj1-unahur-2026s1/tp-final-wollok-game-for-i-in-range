@@ -63,8 +63,8 @@ object habitaciones {
         self.crearParDePuertas(dormitorio, 6, 6, tallerMantenimiento, 22, 4)
         self.crearParDePuertas(dormitorio, 5, 2, pasilloHabitaciones, 17, 4)
         self.crearParDePuertas(pasilloHabitaciones, 15, 7, habitacionCamillas, 4, 10)
-        self.crearParDePuertas(pasilloHabitaciones, 10, 9, archivoDelDirector, 20, 9)
-        self.crearPuertaJefe(pasilloHabitaciones, 14, 9, puzzleCrimen, 22, 2, pasilloHabitaciones)
+        self.crearPuertaJefe(pasilloHabitaciones, 14, 9, archivoDelDirector, 20, 9, pasilloHabitaciones)
+        self.crearParDePuertas(pasilloHabitaciones, 10, 9, puzzleCrimen, 22, 2)
         todas.forEach({h => h.inicializar()})
     }
 
@@ -199,7 +199,7 @@ object tallerMantenimiento inherits Habitacion(image = "taller.png") {
 object pasilloHabitaciones inherits Habitacion(image = "pasillo.png") {
     override method nombre() = "Pasillo de habitaciones"
 
-    var property llavesNecesarias = 1 //para pruebas mas rapido 
+    var property llavesNecesarias = 2 //para pruebas mas rapido 
 
     override method inicializar() {
 
@@ -347,7 +347,7 @@ object archivoDelDirector inherits Habitacion(image = "habitacionArchivo.png") {
         const notaInicial = new Nota(orden = ordenCorrecto, position = game.at(5, 8))
         notasPropias.add(notaInicial)
 
-        const cajon = new CargableRevelador(
+        const cajon = new CajonConNota(
             image = "cajonCerrado.png",
             position = game.at(5, 8),
             notaEscondida = notaInicial

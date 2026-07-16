@@ -23,8 +23,11 @@ class Puerta inherits Interactuable (image = "cuadrado.png"){
     const property habitacion
     var property otraPuerta = null
     
+// cambiar
     override method interactuar() {
-        juego.cambiarHabitacion(otraPuerta.habitacion(), otraPuerta.position())
+        if (personaje.habitacionActual().image() == habitacion.image()) {
+            juego.cambiarHabitacion(otraPuerta.habitacion(), otraPuerta.position())
+        }
     } 
 }
 
@@ -82,7 +85,7 @@ class PocionDeCordura inherits Guardable (image = "pocionDeCordura.png") {
     }
 }
 
-class CargableRevelador inherits Cargable {
+class CajonConNota inherits Cargable {
 
     var property notaEscondida
     var yaRevelada = false
@@ -202,8 +205,7 @@ object brillo inherits Llave(image = "brillo.gif", position = game.at(13,1)){
             objetivos.completarTaller()
             registroEventos.completoTaller()
             resorte.puedeUsarse(true)
-            const indice = inventario.obtenerIndice(resorte)
-            inventario.intentarUsar(indice)
+            inventario.intentarUsar(inventario.obtenerIndice(resorte))
         }
     }
 }
@@ -211,7 +213,6 @@ class Resorte inherits Guardable(esResorte = true){
     
     override method interactuar(){
         self.image("resorte.png")
-        //game.addVisual(self)
         super()
         self.puedeUsarse(false)
     }
@@ -233,7 +234,6 @@ class Ventana inherits Interactuable(image = "ventana2.png", position = game.at(
     override method interactuar(){
         if(puedeUsarse){
             puedeUsarse = false
-            game.addVisual(pocion)
             inventario.agregar(pocion)
             mensajes.mostrar(mensajePocionEncontrada)
         }

@@ -70,7 +70,7 @@ object juego{
         registroEventos.reinicioHabitacion()
         
         personaje.habitacionActual().reiniciar()
-        personaje.limpiarInventario()
+        inventario.limpiar()
         
         self.cambiarHabitacion(
             personaje.habitacionActual(),
