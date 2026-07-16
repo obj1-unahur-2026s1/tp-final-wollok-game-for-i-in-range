@@ -2,6 +2,7 @@ import pantallas.*
 import personaje.*
 import juego.*
 import diario.*
+import inventario.*
 
 object controles {
 
@@ -57,9 +58,9 @@ object controles {
         keyboard.up().onPressDo({ personaje.caminarArriba() })
         keyboard.down().onPressDo({ personaje.caminarAbajo() })
 
-        keyboard.num1().onPressDo({ personaje.usarRanura(1) })
-        keyboard.num2().onPressDo({ personaje.usarRanura(2) })
-        keyboard.num3().onPressDo({ personaje.usarRanura(3) })
+        keyboard.num1().onPressDo({ inventario.intentarUsar(0) })
+        keyboard.num2().onPressDo({ inventario.intentarUsar(1) })
+        keyboard.num3().onPressDo({ inventario.intentarUsar(2) })
 
         keyboard.r().onPressDo({ 
             if (personaje.habitacionActual() != null) {

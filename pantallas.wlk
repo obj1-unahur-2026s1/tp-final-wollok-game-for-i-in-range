@@ -32,14 +32,12 @@ object botones {
     const property image = "botones.png"
     method position() = game.at(20, 13)
 }
-object inventario {
+object inventarioUI {
     const property image = "inventario.png"
     method position() = game.at(0, 0)
 
     method posicionRanura(numero) {
-        if (numero == 1) return game.at(1, 3)
-        if (numero == 2) return game.at(1, 2)
-        return game.at(1, 0)
+        return game.at(1, 4 - numero)
     }
 }
 object inicio inherits Pantalla(image = "inicio.gif"){}

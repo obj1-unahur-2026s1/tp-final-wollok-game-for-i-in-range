@@ -9,6 +9,7 @@ import enemigos.*
 import estadisticas.*
 import eventos.*
 import diario.*
+import inventario.*
 
 // objeto juego
 object juego{
@@ -113,14 +114,14 @@ object juego{
 object interfaz{
     method cargarUI() {
         game.addVisual(botones)
-        game.addVisual(inventario)
+        game.addVisual(inventarioUI)
         game.addVisual(iconoLlave)
         game.addVisual(contadorVisual)
         game.addVisual(textoCoordenadas)
         game.addVisual(textoLlaves)
         game.addVisual(textoCordura)
 
-        personaje.inventario().forEach({item =>
+        inventario.items().forEach({item =>
             if (item != null) {
                 game.removeVisual(item)
                 game.addVisual(item)
@@ -132,7 +133,7 @@ object interfaz{
         game.removeVisual(contadorVisual)
         game.removeVisual(textoCoordenadas)
         game.removeVisual(botones)
-        game.removeVisual(inventario)
+        game.removeVisual(inventarioUI)
         game.removeVisual(iconoLlave)
         game.removeVisual(textoLlaves)
     }

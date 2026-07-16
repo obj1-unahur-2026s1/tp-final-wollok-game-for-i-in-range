@@ -8,6 +8,7 @@ import narrador.*
 import objetivos.*
 import mensajes.*
 import sonidos.*
+import inventario.*
 
 class Interactuable {
     var property image
@@ -22,11 +23,8 @@ class Puerta inherits Interactuable (image = "cuadrado.png"){
     const property habitacion
     var property otraPuerta = null
     
-// cambiar
     override method interactuar() {
-        if (personaje.habitacionActual().image() == habitacion.image()) {
-            juego.cambiarHabitacion(otraPuerta.habitacion(), otraPuerta.position())
-        }
+        juego.cambiarHabitacion(otraPuerta.habitacion(), otraPuerta.position())
     } 
 }
 
@@ -62,21 +60,9 @@ class Cargable inherits Interactuable {
 }
 
 class Guardable inherits Interactuable {
-    var property ranura = null
-    
-    method guardarEnRanura(unaRanura) { ranura = unaRanura }
-    method sacarDeInventario() { ranura = null }
-
-    override method position() {
-        if (ranura == null) {
-            return super()
-        } else {
-            return inventario.posicionRanura(ranura)
-        }
-    }
     override method interactuar() {
-        if (not personaje.inventario().contains(self))
-            personaje.obtenerObjeto(self)
+        if (not inventario.items().contains(self))
+            inventario.agregar(self)
     }
 
     method usar() {}
@@ -210,13 +196,14 @@ class SalidaFinal inherits Interactuable {
 
 object brillo inherits Llave(image = "brillo.gif", position = game.at(13,1)){
     override method interactuar(){
-        if(personaje.inventario().any({o => o != null and o.esResorte()})){
-            const resorte = personaje.inventario().find({o => o.esResorte()})
+        if(inventario.items().any({o => o != null and o.esResorte()})){
+            const resorte = inventario.items().find({o => o.esResorte()})
             super()
             objetivos.completarTaller()
             registroEventos.completoTaller()
             resorte.puedeUsarse(true)
-            personaje.usarRanura(resorte.ranura())
+            const indice = inventario.obtenerIndice(resorte)
+            inventario.intentarUsar(indice)
         }
     }
 }
@@ -224,6 +211,7 @@ class Resorte inherits Guardable(esResorte = true){
     
     override method interactuar(){
         self.image("resorte.png")
+        //game.addVisual(self)
         super()
         self.puedeUsarse(false)
     }
@@ -245,7 +233,8 @@ class Ventana inherits Interactuable(image = "ventana2.png", position = game.at(
     override method interactuar(){
         if(puedeUsarse){
             puedeUsarse = false
-            personaje.obtenerObjeto(pocion)
+            game.addVisual(pocion)
+            inventario.agregar(pocion)
             mensajes.mostrar(mensajePocionEncontrada)
         }
         game.removeVisual(self)
