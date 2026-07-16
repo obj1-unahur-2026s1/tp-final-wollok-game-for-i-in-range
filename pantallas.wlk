@@ -28,18 +28,6 @@ object historia {
         historiaActual = 0
     }
 }
-object botones {
-    const property image = "botones.png"
-    method position() = game.at(20, 13)
-}
-object inventarioUI {
-    const property image = "inventario.png"
-    method position() = game.at(0, 0)
-
-    method posicionRanura(numero) {
-        return game.at(1, 4 - numero)
-    }
-}
 object inicio inherits Pantalla(image = "inicio.gif"){}
 object popUp inherits Pantalla(image = "popUp.png"){
     var property estasSeguro = false

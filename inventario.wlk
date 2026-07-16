@@ -1,4 +1,4 @@
-
+import iu.*
 import personaje.*
 import pantallas.*
 
@@ -17,7 +17,7 @@ object inventario {
     }
 
     method actualizarPosiciones() {
-        (0..items.size() - 1).forEach({i => self.actualizarPosicion(self.obtener(i), i + 1)})
+        (0..items.size() - 1).forEach({i => if(not items.isEmpty())self.actualizarPosicion(self.obtener(i), i + 1)})
     }
 
     method actualizarPosicion(unItem, indice) {

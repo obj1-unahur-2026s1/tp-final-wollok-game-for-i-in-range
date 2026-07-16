@@ -33,27 +33,6 @@ object cordura {
     
 }
 
-// Visuales del juego
-object textoCordura {
-    var property position = game.at(1.5, 13)
-    method text() = ":" + cordura.nivel()
-    method textColor() = "FFFFFF"
-}
-
-object contadorVisual {
-    var property position = game.at(1, 12)
-    method image() = personaje.estadoActual().imagenVisual()
-}
-object iconoLlave {
-    var property position = game.at(0,11)
-    method image() = "contadores.png"
-}
-
-object textoLlaves {
-    var property position = game.at(4,13)
-    method text() = "x " + personaje.llaves()
-    method textColor() = "FFFFFF"
-}
 // Estados de cordura del personaje (junto a las caritas)
 object estadoSano {
     method imagePersonaje() = "normal.png"

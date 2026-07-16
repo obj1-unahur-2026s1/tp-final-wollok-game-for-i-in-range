@@ -3,7 +3,7 @@ import interactuables.*
 import habitaciones.*
 import pantallas.*
 import personaje.*
-import coordenadas.*
+import iu.*
 import cordura.*
 import enemigos.*
 import estadisticas.*
@@ -109,36 +109,5 @@ object juego{
     method finalizarConVictoria() {
         self.reiniciarJuegoCompleto()
         game.addVisual(pantallaVictoria)
-    }
-}
-object interfaz{
-    method cargarUI() {
-        game.addVisual(botones)
-        game.addVisual(inventarioUI)
-        game.addVisual(iconoLlave)
-        game.addVisual(contadorVisual)
-        game.addVisual(textoCoordenadas)
-        game.addVisual(textoLlaves)
-        game.addVisual(textoCordura)
-
-        inventario.items().forEach({item =>
-            if (item != null) {
-                game.removeVisual(item)
-                game.addVisual(item)
-            }
-        })
-    }
-    method descargarUI() {
-        game.removeVisual(textoCordura)
-        game.removeVisual(contadorVisual)
-        game.removeVisual(textoCoordenadas)
-        game.removeVisual(botones)
-        game.removeVisual(inventarioUI)
-        game.removeVisual(iconoLlave)
-        game.removeVisual(textoLlaves)
-    }
-    method reiniciarUI() {
-        self.descargarUI()
-        self.cargarUI()
     }
 }
