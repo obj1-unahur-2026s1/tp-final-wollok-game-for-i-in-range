@@ -31,30 +31,49 @@ object objetivos {
 
     method texto() {
         var texto = "OBJETIVOS\n\n"
+
         texto += "☑ Explorar el dormitorio.\n"
-
-        if (tallerCompletado)
-            texto += "☑ Conseguir la llave del taller.\n"
-        else
-            texto += "☐ Conseguir la llave del taller.\n"
-
-        if (camillasCompletado)
-            texto += "☑ Resolver el puzzle de las camillas.\n"
-        else
-            texto += "☐ Resolver el puzzle de las camillas.\n"
-
-        if (archivoCompletado)
-            texto += "☑ Superar el archivo del director.\n"
-        else
-            texto += "☐ Superar el archivo del director.\n"
-
-        if (salaJefeCompletado)
-            texto += "☑ Reconstruir la escena del crimen.\n"
-        else
-            texto += "☐ Reconstruir la escena del crimen.\n"
-
+        texto += self.textoTaller()
+        texto += self.textoCamillas()
+        texto += self.textoArchivo()
+        texto += self.textoSalaJefe()
         texto += "☐ Escapar del asilo."
 
         return texto
+    }
+
+    method textoTaller() {
+        return self.estadoObjetivo(
+            tallerCompletado,
+            "Conseguir la llave del taller."
+        )
+    }
+
+    method textoCamillas() {
+        return self.estadoObjetivo(
+            camillasCompletado,
+            "Resolver el puzzle de las camillas."
+        )
+    }
+
+    method textoArchivo() {
+        return self.estadoObjetivo(
+            archivoCompletado,
+            "Superar el archivo del director."
+        )
+    }
+
+    method textoSalaJefe() {
+        return self.estadoObjetivo(
+            salaJefeCompletado,
+            "Reconstruir la escena del crimen."
+        )
+    }
+
+    method estadoObjetivo(completado, descripcion) {
+        if (completado)
+            return "☑ " + descripcion + "\n"
+        else
+            return "☐ " + descripcion + "\n"
     }
 }

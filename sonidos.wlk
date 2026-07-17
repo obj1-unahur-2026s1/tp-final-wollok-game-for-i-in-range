@@ -1,6 +1,10 @@
 object sonidos {
     var ambiente = null
 
+    method reproducir(nombreArchivo) {
+        game.sound(nombreArchivo).play()
+    }
+
     method iniciarAmbiente() {
         ambiente = game.sound("ambiente.wav")
         ambiente.volume(0.3)
@@ -15,30 +19,30 @@ object sonidos {
     }
 
     method llave() {
-        game.sound("llave.wav").play()
+        self.reproducir("llave.wav")
     }
 
     method pocionEncontrada() {
-        game.sound("pocionEncontrada.wav").play()
+        self.reproducir("pocionEncontrada.wav")
     }
 
     method pocionConsumida() {
-        game.sound("pocionConsumida.wav").play()
+        self.reproducir("pocionConsumida.wav")
     }
 
     method golpe() {
-        game.sound("golpe.wav").play()
+        self.reproducir("golpe.wav")
     }
 
     method puerta() {
-        game.sound("puerta.wav").play()
+        self.reproducir("puerta.wav")
     }
 
     method victoria() {
-        game.sound("victoria.wav").play()
+        self.reproducir("victoria.wav")
     }
 
     method diario() {
-        game.sound("diario.wav").play()
+        self.reproducir("diario.wav")
     }
 }
