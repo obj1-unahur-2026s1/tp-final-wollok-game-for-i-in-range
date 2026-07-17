@@ -10,6 +10,7 @@ import estadisticas.*
 import eventos.*
 import diario.*
 import inventario.*
+import sonidos.*
 
 // objeto juego
 object juego{
@@ -34,6 +35,8 @@ object juego{
             habitaciones.cargar(dormitorio, game.at(7,5))
             interfaz.cargarUI()
 
+            sonidos.iniciarAmbiente()
+
             self.iniciarTicks()
             game.addVisual(reglas)
         }
@@ -52,6 +55,8 @@ object juego{
     }
 // metodo que reinicia el juego completo
     method reiniciarJuegoCompleto() {
+        sonidos.detenerAmbiente()
+
         game.clear()
         habitaciones.limpiar()
         personaje.limpiar()
@@ -109,9 +114,11 @@ object juego{
         })
         personaje.habitacionActual().enemigosHab().forEach({e => game.removeVisual(e)})
     }
-//pantalla victoria
+    
+    //pantalla victoria
     method finalizarConVictoria() {
         self.reiniciarJuegoCompleto()
+        sonidos.victoria()
         game.addVisual(pantallaVictoria)
         game.schedule(1500, {game.addVisual(pressSpace)})
     }

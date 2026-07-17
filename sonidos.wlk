@@ -1,4 +1,18 @@
 object sonidos {
+    var ambiente = null
+
+    method iniciarAmbiente() {
+        ambiente = game.sound("ambiente.wav")
+        ambiente.play()
+    }
+
+    method detenerAmbiente() {
+        if (ambiente != null) {
+            ambiente.stop()
+            ambiente = null
+        }
+    }
+
     method llave() {
         game.sound("llave.wav").play()
     }
