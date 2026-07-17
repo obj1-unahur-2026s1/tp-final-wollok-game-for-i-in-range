@@ -3,6 +3,7 @@ import personaje.*
 import juego.*
 import diario.*
 import inventario.*
+import sonidos.*
 
 object controles {
 
@@ -45,6 +46,7 @@ object controles {
 
         keyboard.j().onPressDo({
             if (juego.juegoIniciado()) {
+                sonidos.diario()
                 diario.alternar()
             }
         })

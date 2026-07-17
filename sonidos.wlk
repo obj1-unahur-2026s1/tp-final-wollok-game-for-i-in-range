@@ -3,6 +3,7 @@ object sonidos {
 
     method iniciarAmbiente() {
         ambiente = game.sound("ambiente.wav")
+        ambiente.volume(0.3)
         ambiente.play()
     }
 
@@ -35,5 +36,9 @@ object sonidos {
 
     method victoria() {
         game.sound("victoria.wav").play()
+    }
+
+    method diario() {
+        game.sound("diario.wav").play()
     }
 }
