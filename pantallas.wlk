@@ -14,10 +14,12 @@ object historia {
     var historiaActual = 0
 
     method narrarHistoria(){
-        if(historiaActual == 0) game.removeVisual(inicio)
         if (historiaActual < imagenesHistoria.size()){
+            game.removeVisual(pressEnter)
+
             game.addVisual(imagenesHistoria.get(historiaActual))
             historiaActual += 1
+            game.addVisual(pressEnter)
         } else {
             imagenesHistoria.forEach({i => game.removeVisual(i)})
             juego.juegoIniciado(true)
@@ -41,17 +43,20 @@ object gameOver inherits Pantalla(image = "gameOver.png"){
     method mostrarGameOver(){
         game.removeVisual(personaje)
         game.addVisual(self)
+        game.schedule(1500, {game.addVisual(pressSpace)})
     }
 }
+object pressSpace inherits Pantalla(image = "pressSpace.png", position = game.at(9,0)){}
+object pressEnter inherits Pantalla(image = "pressEnter.png", position = game.at(9,0)){}
 object pantallaVictoria inherits Pantalla(image = "pantallaVictoria.png"){}
-object papelDeCercaVisual inherits Pantalla(image = "papelDeCerca.png"){}
+object papelDeCercaVisual inherits Pantalla(image = "nota.png"){}
 object oscurecedorVisual inherits Pantalla(image = "oscurecedor.png"){}
 object fotoEscenaVisual inherits Pantalla(image = "fotoEscenaCrimen.png"){}
 object textoOrdenPalancas {
     var property orden = []
     method position() = game.at(11, 7)
     method text() {
-        var resultado = "ORDEN DE LAS PALANCAS: "
+        var resultado = ": "
         var primero = true
         orden.forEach({n =>
             if (primero) {

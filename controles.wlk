@@ -9,13 +9,21 @@ object controles {
     method iniciarControles() {
 
         keyboard.enter().onPressDo({ 
-            if (game.hasVisual(pantallaVictoria)){
-                game.removeVisual(pantallaVictoria)
-            } else if(game.hasVisual(gameOver)){
-                game.removeVisual(gameOver)
-            } else if(not juego.juegoIniciado()){
+            if (game.hasVisual(inicio)){
+                game.removeVisual(inicio)
+            }
+            if(not juego.juegoIniciado()){
                 historia.narrarHistoria()
             }
+        })
+
+        keyboard.space().onPressDo({
+            if(game.hasVisual(gameOver)){
+                game.removeVisual(gameOver)
+            } else{
+                game.removeVisual(pantallaVictoria)
+            }
+            game.removeVisual(pressSpace)
         })
 
         keyboard.s().onPressDo({

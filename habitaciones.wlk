@@ -128,7 +128,11 @@ object dormitorio inherits Habitacion(image = "dormitorio.png") {
         tallerMantenimiento.reiniciar()
     }
     override method inicializar() {
-        (4..18).forEach({ x => (1..11).forEach({ y => self.transitables(game.at(x,y)) }) })
+        (7..10).forEach({y => self.esTransitable(game.at(7, y))})
+        (4..7).forEach({x=> self.esTransitable(game.at(x, 10))})
+        (5..17).forEach({ x => (1..6).forEach({ y => self.transitables(game.at(x,y)) }) })
+        (10..15).forEach({ x => (7..11).forEach({ y => self.transitables(game.at(x,y)) }) })
+
         const silla = new Cargable(
             image = "silla.png",
             position = game.at(12,10)
@@ -173,8 +177,6 @@ object tallerMantenimiento inherits Habitacion(image = "taller.png") {
         posicionesEnemigos.forEach({ p =>
             const enemigo = new Enemigo(
                 position = p,
-                imageNormal = "enemigo1.png",
-                imageEspaldas = "enemigo1DeEspaldas.png",
                 habitacion = self
             )
             self.enemigos(enemigo)
@@ -199,7 +201,7 @@ object tallerMantenimiento inherits Habitacion(image = "taller.png") {
 object pasilloHabitaciones inherits Habitacion(image = "pasillo.png") {
     override method nombre() = "Pasillo de habitaciones"
 
-    var property llavesNecesarias = 2
+    var property llavesNecesarias = 4
 
     override method inicializar() {
 
@@ -241,9 +243,9 @@ object habitacionCamillas inherits Habitacion(image = "habitacionCamillas.png") 
         if (puzzleResuelto) {
             return null
         }
-        const camilla1 = self.objetos().any({ o => o.position().x() == 8 and o.position().y() == 3 })
-        const camilla2 = self.objetos().any({ o => o.position().x() == 14 and o.position().y() == 7 })
-        const camilla3 = self.objetos().any({ o => o.position().x() == 7 and o.position().y() == 9 })
+        const camilla1 = self.objetos().any({ o => o.position().x() == 9 and o.position().y() == 4 })
+        const camilla2 = self.objetos().any({ o => o.position().x() == 15 and o.position().y() == 8 })
+        const camilla3 = self.objetos().any({ o => o.position().x() == 8 and o.position().y() == 10 })
 
         if (camilla1 and camilla2 and camilla3) {
             puzzleResuelto = true
@@ -453,8 +455,6 @@ object archivoDelDirector inherits Habitacion(image = "habitacionArchivo.png") {
     method aparecerEnemigoEn(unaPosicion) {
         const enemigo = new Enemigo(
             position = unaPosicion,
-            imageNormal = "enemigo1.png",
-            imageEspaldas = "enemigo1DeEspaldas.png",
             habitacion = self,
             eje = "horizontal",
             subiendo = false

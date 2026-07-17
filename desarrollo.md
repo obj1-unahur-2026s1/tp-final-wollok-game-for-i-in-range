@@ -6,10 +6,10 @@
 - Al reiniciar la habitacion se reinician todos los objetos incluso los obtenidos en otra habitacion (aunque sino se duplican los elementos)
 
 # Pantallas de Historia
-- 3 Diarios de noticias: creacion del asilo, internos y noticia de asesinato.
+- 3 Diarios de noticias: creacion del asilo, internos y documentos.
 - Archivo del internado.
 Estas pantallas se pasan con el enter.
-- Se agrego la pantalla "pantallaVictoria", se necesitarian llaves igual a las habitaciones, puse una de momento, para probar (Es la puerta de arriba en el pasillo)
+- Se agrego la pantalla "pantallaVictoria", se necesitarian llaves igual a las habitaciones
 
 # General
 - Crear boton de reinicio de nivel/habitacion

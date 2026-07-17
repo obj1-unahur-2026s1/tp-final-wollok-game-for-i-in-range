@@ -103,16 +103,13 @@ class CajonConNota inherits Cargable {
     }
 }
 
-class Palanca inherits Interactuable (image = "interruptor.png"){
+class Palanca inherits Interactuable (image = "palanca1.png"){
 
     const property numero
     const property puzzle
     var activada = false
 
-    override method image() = if (activada) "interruptorActivado.png" else "interruptor.png"
-
-    method text() = numero.toString()
-    method textColor() = "FFFFFF"
+    override method image() = if (activada) "palanca2.png" else "palanca1.png"
 
     method activar() { activada = true }
     method desactivar() { activada = false }
@@ -122,7 +119,7 @@ class Palanca inherits Interactuable (image = "interruptor.png"){
     }
 }
 
-class Nota inherits Interactuable (image = "papel.png"){
+class Nota inherits Interactuable (image = "notaPiso.png"){
     var property orden
 
     override method interactuar() {

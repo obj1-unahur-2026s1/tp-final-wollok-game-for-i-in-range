@@ -6,8 +6,8 @@ import sonidos.*
 
 class Enemigo {
     var property position
-    const property imageNormal
-    const property imageEspaldas
+    const property imageNormal = "enemigo1.png"
+    const property imageEspaldas = "enemigo2.png"
     const property habitacion
     const property eje = "vertical"
     var property subiendo = true

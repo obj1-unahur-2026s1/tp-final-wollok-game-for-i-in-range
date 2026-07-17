@@ -82,7 +82,7 @@ object ayudaDiario {
 }
 
 object objetivosTexto {
-    var property position = game.at(4,10)
+    var property position = game.at(6,10)
     
     method text() {
         if (diario.paginaActual() == 1)
@@ -94,7 +94,7 @@ object objetivosTexto {
 }
 
 object estadisticasTexto {
-    var property position = game.at(4,6)
+    var property position = game.at(6,6)
     
     method text() {
         if (diario.paginaActual() == 2)
@@ -106,7 +106,7 @@ object estadisticasTexto {
 }
 
 object eventosTexto {
-    var property position = game.at(15,10)
+    var property position = game.at(16,10)
     
     method text() {
         if (diario.paginaActual() == 3)

@@ -34,18 +34,22 @@ object juego{
             habitaciones.cargar(dormitorio, game.at(7,5))
             interfaz.cargarUI()
 
-            if (not ticksConfigurados) {
-                ticksConfigurados = true
-                game.onTick(2000, "cordura", {
-                    cordura.disminuir(1)
-                })
-                game.onTick(200, "enemigos", {
-                    enemigos.moverUno()
-                })
-            }
+            self.iniciarTicks()
+            game.addVisual(reglas)
         }
     }
 
+    method iniciarTicks(){
+        if (not ticksConfigurados) {
+            ticksConfigurados = true
+            game.onTick(2000, "cordura", {
+                    cordura.disminuir(1)
+                })
+            game.onTick(200, "enemigos", {
+                    enemigos.moverUno()
+                })
+        }
+    }
 // metodo que reinicia el juego completo
     method reiniciarJuegoCompleto() {
         game.clear()
@@ -109,5 +113,6 @@ object juego{
     method finalizarConVictoria() {
         self.reiniciarJuegoCompleto()
         game.addVisual(pantallaVictoria)
+        game.schedule(1500, {game.addVisual(pressSpace)})
     }
 }

@@ -35,7 +35,7 @@ object interfaz{
 }
 object botones {
     const property image = "botones.png"
-    method position() = game.at(20, 13)
+    method position() = game.at(19, 12)
 }
 object inventarioUI {
     const property image = "inventario.png"
@@ -47,13 +47,13 @@ object inventarioUI {
 }
 // Visuales del juego
 object textoCordura {
-    var property position = game.at(1.5, 13)
+    var property position = game.at(3, 13)
     method text() = ":" + cordura.nivel()
     method textColor() = "FFFFFF"
 }
 
 object contadorVisual {
-    var property position = game.at(1, 12)
+    var property position = game.at(2, 12)
     method image() = personaje.estadoActual().imagenVisual()
 }
 object iconoLlave {
@@ -62,7 +62,7 @@ object iconoLlave {
 }
 
 object textoLlaves {
-    var property position = game.at(4,13)
+    var property position = game.at(6,13)
     method text() = "x " + personaje.llaves()
     method textColor() = "FFFFFF"
 }
