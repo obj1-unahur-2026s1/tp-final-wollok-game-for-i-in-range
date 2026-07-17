@@ -199,7 +199,7 @@ object tallerMantenimiento inherits Habitacion(image = "taller.png") {
 object pasilloHabitaciones inherits Habitacion(image = "pasillo.png") {
     override method nombre() = "Pasillo de habitaciones"
 
-    var property llavesNecesarias = 2 //para pruebas mas rapido 
+    var property llavesNecesarias = 2
 
     override method inicializar() {
 
@@ -300,12 +300,14 @@ object habitacionCamillas inherits Habitacion(image = "habitacionCamillas.png") 
 object archivoDelDirector inherits Habitacion(image = "habitacionArchivo.png") {
     override method nombre() = "Archivo del director"
 
-    var ronda = 1
+    var ronda = 0
     var progreso = 0
     var ordenCorrecto = []
     const palancas = []
     const enemigosPropios = []
     const notasPropias = []
+    const rondaFinal = 3
+    const enemigosPorRonda = [[game.at(12, 4)], [game.at(5, 6)], [game.at(19, 6), game.at(19, 9)], [game.at(12, 9)]] 
 
     override method inicializar() {
 
@@ -320,27 +322,17 @@ object archivoDelDirector inherits Habitacion(image = "habitacionArchivo.png") {
 
         })})
 
-        ronda = 1
+        ronda = 0
         progreso = 0
         puzzleResuelto = false
         palancas.clear()
         enemigosPropios.clear()
         notasPropias.clear()
 
-        const palanca1 = new Palanca(numero = 2, position = game.at(16, 7), puzzle = self)
-        const palanca2 = new Palanca(numero = 4, position = game.at(16, 5), puzzle = self)
-        const palanca3 = new Palanca(numero = 3, position = game.at(8, 5), puzzle = self)
-        const palanca4 = new Palanca(numero = 1, position = game.at(8, 7), puzzle = self)
-
-        palancas.add(palanca1)
-        palancas.add(palanca2)
-        palancas.add(palanca3)
-        palancas.add(palanca4)
-
-        self.objetos(palanca1)
-        self.objetos(palanca2)
-        self.objetos(palanca3)
-        self.objetos(palanca4)
+        self.inicializarPalanca(1, 8, 7)
+        self.inicializarPalanca(2, 16, 7)
+        self.inicializarPalanca(3, 8, 5)
+        self.inicializarPalanca(4, 16, 5)
 
         ordenCorrecto = self.ordenAlAzar()
 
@@ -354,6 +346,12 @@ object archivoDelDirector inherits Habitacion(image = "habitacionArchivo.png") {
         )
 
         self.objetos(cajon)
+    }
+
+    method inicializarPalanca(numero, x, y) {
+        const palanca = new Palanca(numero = numero, position = game.at(x, y), puzzle = self)
+        palancas.add(palanca)
+        self.objetos(palanca)
     }
 
     method ordenAlAzar() {
@@ -391,28 +389,26 @@ object archivoDelDirector inherits Habitacion(image = "habitacionArchivo.png") {
 
     method completarRonda() {
         self.reiniciarPalancas()
-
-        if (ronda == 1) {
-            self.aparecerEnemigoEn(game.at(12, 4))
-            ronda = 2
-            ordenCorrecto = self.ordenAlAzar()
-            self.agregarNotaAleatoria()
-        } else if (ronda == 2) {
-            self.aparecerEnemigoEn(game.at(5, 6))
-            self.soltarPocionDelCajon()
-            ronda = 3
-            ordenCorrecto = self.ordenAlAzar()
-            self.agregarNotaAleatoria()
-        } else if (ronda == 3) {
-            self.aparecerEnemigoEn(game.at(19, 6))
-            self.aparecerEnemigoEn(game.at(19, 9))
-            ronda = 4
-            ordenCorrecto = self.ordenAlAzar()
-            self.agregarNotaAleatoria()
+        if (ronda < rondaFinal) {
+            self.siguienteRonda(enemigosPorRonda.get(ronda))
+            if (ronda == 2) {
+                self.soltarPocionDelCajon()
+            }
         } else {
-            self.aparecerEnemigoEn(game.at(12, 9))
-            self.abrirRecompensaFinal()
+            self.recibirRecompensa(enemigosPorRonda.get(rondaFinal))
         }
+    }
+
+    method siguienteRonda(posEnemigos) {
+        ronda += 1
+        ordenCorrecto = self.ordenAlAzar()
+        self.agregarNotaAleatoria()
+        posEnemigos.forEach({p => self.aparecerEnemigoEn(p)})
+    }
+
+    method recibirRecompensa(posEnemigos) {
+        posEnemigos.forEach({p => self.aparecerEnemigoEn(p)})
+        self.abrirRecompensaFinal()
     }
 
     method soltarPocionDelCajon() {
