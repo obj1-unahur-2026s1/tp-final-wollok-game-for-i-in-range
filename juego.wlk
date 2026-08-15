@@ -1,125 +1,102 @@
-import controles.*
-import interactuables.*
-import habitaciones.*
 import pantallas.*
-import personaje.*
+import controles.* 
 import iu.*
-import cordura.*
-import enemigos.*
+import habitaciones.* 
+import personaje.*
+import sonidos.* 
+import eventos.* 
 import estadisticas.*
-import eventos.*
-import diario.*
-import inventario.*
-import sonidos.*
 
-// objeto juego
 object juego{
-    var property juegoIniciado = false
-    var ticksConfigurados = false
+    var juegoIniciado = false
+    method juegoIniciado() = juegoIniciado
 
+// inicializacion del juego
     method cargar(){
         game.cellSize(64)
         game.width(25)
         game.height(15)
 
-        self.iniciar()
+        self.iniciarMenu()
     }
-    method iniciar() {
-        game.addVisual(inicio)
+    method iniciarMenu() {
         habitaciones.inicializar()
         controles.iniciarControles()
+
+        self.añadirVisual(inicio)
+    }
+    method empezarJuego(){
+        juegoIniciado = true
+
+        controles.iniciarControles()
+        sonidos.iniciarAmbiente()
+        
+        dormitorio.cargar()
+        reglas.añadir()
     }
 
-    method empezar(){
-        if (juegoIniciado) {
-            habitaciones.cargar(dormitorio, game.at(7,5))
-            interfaz.cargarUI()
-
-            sonidos.iniciarAmbiente()
-
-            self.iniciarTicks()
-            game.addVisual(reglas)
-        }
+// metodo que pausa el juego
+    method estaEnPausa() = not juegoIniciado and interfaz.visualesOcultos()
+    
+    method pausar(){
+        juegoIniciado = false
+        sonidos.detenerAmbiente()
+        interfaz.descargar()
+    }
+    method play(){
+        juegoIniciado = true
+        sonidos.iniciarAmbiente()
+        interfaz.cargar()
     }
 
-    method iniciarTicks(){
-        if (not ticksConfigurados) {
-            ticksConfigurados = true
-            game.onTick(2000, "cordura", {
-                    cordura.disminuir(1)
-                })
-            game.onTick(200, "enemigos", {
-                    enemigos.moverUno()
-                })
-        }
-    }
 // metodo que reinicia el juego completo
     method reiniciarJuegoCompleto() {
-        sonidos.detenerAmbiente()
-
         game.clear()
-        habitaciones.limpiar()
+
+        sonidos.detenerAmbiente()
+        habitaciones.reiniciar()
         personaje.limpiar()
-        cordura.reiniciar()
         historia.reiniciar()
 
         estadisticas.reiniciar()
         registroEventos.limpiar()
 
         juegoIniciado = false
-        ticksConfigurados = false
 
-        self.iniciar()
+        self.iniciarMenu()
     }
 
 // metodo que reinicia la habitacion actual
     method reiniciarHabitacion() {
+        const habitacion = personaje.habitacionActual()
         estadisticas.sumarReinicioHabitacion()
-        
         registroEventos.reinicioHabitacion()
-        
-        personaje.habitacionActual().reiniciar()
-        inventario.limpiar()
-        
-        self.cambiarHabitacion(
-            personaje.habitacionActual(),
-            personaje.habitacionActual().posicionPJ()
-            )
-}
-    
-    method cambiarHabitacion(unaHabitacion, posicion){
-        self.descargarHabitacionActual()
 
-        habitaciones.cargar(
-            unaHabitacion,
-            posicion
-            )
-            
-        registroEventos.entroHabitacion(
-            unaHabitacion.nombre()
-            )
-        
-        interfaz.reiniciarUI()
+        habitacion.reiniciar()
+        habitacion.recargar()
+        personaje.reiniciarHabitacionActual()
+        interfaz.reiniciar()
     }
 
-    method descargarHabitacionActual() {
-        game.removeVisual(personaje.habitacionActual())
-        game.removeVisual(personaje)
-
-        personaje.habitacionActual().puertas().forEach({p =>
-            game.removeVisual(p)
-        })
-        personaje.habitacionActual().objetos().forEach({o =>
-            game.removeVisual(o)
-        })
-        personaje.habitacionActual().enemigosHab().forEach({e => game.removeVisual(e)})
+    method entrarAHabitacion(unaHabitacion, posicion){
+        unaHabitacion.recargar()
+        personaje.empezarEnHabitacion(unaHabitacion, posicion)
+        interfaz.reiniciar()
     }
-    
-    //pantalla victoria
-    method finalizarConVictoria() {
-        self.reiniciarJuegoCompleto()
-        sonidos.victoria()
-        game.addVisual(pantallaVictoria)
-        game.schedule(1500, {game.addVisual(pressSpace)})
+
+// visuales
+    method recargarVisual(unVisual){
+        self.sacarVisual(unVisual)
+        self.añadirVisual(unVisual)
+    }
+    method añadirVisual(unVisual){
+        if(not game.hasVisual(unVisual)){
+            game.addVisual(unVisual)
+        }
+    }
+    method sacarVisual(unVisual){
+        if (game.hasVisual(unVisual)){
+            game.removeVisual(unVisual)
+        }
     }
 }

@@ -1,50 +1,41 @@
 import pantallas.*
 import personaje.*
 import estadisticas.*
-import eventos.*
-
 object cordura {
-    var property nivel = 100
-    
-    method disminuir(cantidad) {
-        nivel -= cantidad
-        estadisticas.consumirCordura(cantidad)
-        if (cantidad > 1) {
-            registroEventos.agregar(
-                "Perdiste " + cantidad.toString() + " puntos de cordura."
-            )
-        }
-        
-        if (nivel <= 0) {
-            nivel = 0
+    const estadoLoco = new Estado(nombre = "loco", min = 0, max = 20)
+    const estadoSano = new Estado(nombre = "normal", min = 70, max = 100)
+    const estadoMedio = new Estado(nombre = "medio", min = 20, max = 70)
+
+    const estados = [estadoLoco, estadoMedio, estadoSano]
+    var property nivel = 35
+
+    method estado() = estados.findOrDefault({e => e.activo()}, estadoSano)
+
+    method verificar(){
+        if (nivel == 0){
             gameOver.perder()
         }
     }
-
+    method disminuir(cantidad) {
+        nivel = 0.max(nivel - cantidad)
+        estadisticas.consumirCordura(cantidad)
+        self.verificar()
+    }
     method aumentar(cantidad) {
-        nivel += cantidad
-        if (nivel > 100) {
-            nivel = 100
-        }
+        nivel = 100.min(nivel + cantidad)
     }
     method reiniciar() {
         nivel = 100
     }
-    
 }
-
 // Estados de cordura del personaje (junto a las caritas)
-object estadoSano {
-    method imagePersonaje() = "normal.png"
-    method imagenVisual() = "cordura1.gif"
-}
-
-object estadoMedio {
-    method imagePersonaje() = "medio.png"
-    method imagenVisual() = "cordura2.gif"
-}
-
-object estadoLoco {
-    method imagePersonaje() = "loco.png"
-    method imagenVisual() = "cordura3.gif"
+class Estado {
+    const nombre 
+    const min
+    const max
+    
+    method direccion() = personaje.direccion().toString()
+    method imagen() = nombre + "-" + self.direccion() + ".png"
+    method imagenVisual() = nombre + ".gif"
+    method activo() = cordura.nivel().between(min, max)
 }

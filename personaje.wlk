@@ -1,97 +1,107 @@
 import pantallas.*
-import cordura.*
-import estadisticas.*
-import mensajes.*
+import juego.* 
+import cordura.* 
 import inventario.*
+import estadisticas.* 
+import mensajes.*
+import sonidos.*
+import direcciones.*
+import eventos.*
+import enemigos.*
+import habitaciones.*
 
-object personaje {
-    var property position = game.at(6,3)
-    var property habitacionActual = null
-    var property carga = null
-    var property llaves = 0
+object personaje inherits Personaje(position = game.at(7,5), habitacionActual = dormitorio, direccion = abajo){
+    const llavesLista = []
+    const habitacionesDesbloqueadas = []
 
-    method image() = self.estadoActual().imagePersonaje()
-    method puedeCaminar(proximaPosicion) {
-        return habitacionActual != null and habitacionActual.esTransitable(proximaPosicion)
-    }
-    method estaCargando() = carga != null
+    override method image() = cordura.estado().imagen()
+
+// reiniciar
     method limpiar() {
+        llavesLista.clear()
         inventario.limpiar()
+        cordura.reiniciar()
         carga = null
-        llaves = 0
-        cordura.nivel(100)
     }
-    
-    method estadoActual() {
-        if (cordura.nivel() < 20) return estadoLoco
-        else if (cordura.nivel() < 70) return estadoMedio
-        else return estadoSano
+// enemigos
+    method recibirAtaque(){
+        cordura.disminuir(20)
+        direccion.retroceder(self)
     }
-    
-    method caminarDerecha() { 
-        if (self.puedeCaminar(position.right(1))) {
-            position = position.right(1)
-            self.actualizarPosicionCarga()
+
+// movimiento
+    override method caminar(dir) {     
+        if (self.puedeCaminar(dir.siguiente(self))) {
+            mensajeObjetoCercano.mostrar()
             estadisticas.sumarPaso()
-            mensajes.ocultar()
+            super(dir)
         }
     } 
-    method caminarIzquierda() {
-        if (self.puedeCaminar(position.left(1))) {
-            position = position.left(1)
-            self.actualizarPosicionCarga()
-            estadisticas.sumarPaso()
-            mensajes.ocultar()
+// interactuar con objetos 
+    method hayObjetoCerca() = self.objetoCercano() != null
+    method hayPuertaCerca() = self.puertaCercana() != null
+    method objetoCercano() = habitacionActual.objetos().findOrDefault({o => self.estaCerca(o)}, null)
+    method puertaCercana() = habitacionActual.puertas().findOrDefault({p => self.estaCerca(p)}, null)
+
+    method interactuarCerca() {
+        const interactuables = [self.objetoCercano(), self.puertaCercana()]
+        if (self.hayObjetoCerca() or self.hayPuertaCerca()) {
+            const interactuable = interactuables.find({i => i != null})
+            interactuable.interactuar()
         }
     }
-    method caminarArriba() {
-        if (self.puedeCaminar(position.up(1))) { 
-            position = position.up(1) 
-            self.actualizarPosicionCarga()
-            estadisticas.sumarPaso()
-            mensajes.ocultar()
-        }
-    }
-    method caminarAbajo() {
-        if (self.puedeCaminar(position.down(1))) {
-            position = position.down(1) 
-            self.actualizarPosicionCarga()
-            estadisticas.sumarPaso()
-            mensajes.ocultar()
-        }
-    }
-    
-    method actualizarPosicionCarga() {
-        if (self.estaCargando()) {
-            carga.position(position)
-        }
-    } 
-
-    method sumarLlave(){
-        llaves +=1
-    }
-
-        method interactuarCerca() {
-        if (habitacionActual != null) {
-            const objetos = habitacionActual.objetos()
-            const puertas = habitacionActual.puertas()
-
-            const interactuable = objetos.findOrElse(
-                { o => self.estaCerca(o) },
-                { puertas.findOrDefault({ p => self.estaCerca(p) }, null) }
-            )
-
-            if (interactuable != null) {
-                interactuable.interactuar()
-            }
-        }
-    }
-
     method estaCerca(unObjeto) {
         const diferenciaX = (position.x() - unObjeto.position().x()).abs()
         const diferenciaY = (position.y() - unObjeto.position().y()).abs()
 
         return (diferenciaX <= 1 and diferenciaY == 0) or (diferenciaY <= 1 and diferenciaX == 0)
     }
+    
+// habitaciones
+    method estaDesbloqueada(unaHab) = habitacionesDesbloqueadas.contains(unaHab)
 
+    method desbloquearHabitacion(unaHab){
+        if(not self.estaDesbloqueada(unaHab)){
+            registroEventos.entroHabitacion(unaHab.nombre())
+            mensajeEntradaDeDiario.mostrar()
+            habitacionesDesbloqueadas.add(unaHab)
+        }
+    }
+    method reiniciarHabitacionActual(){
+        inventario.limpiarItemsDeHabitacion(habitacionActual)
+        self.sacarLlavesHabitacionActual()
+        self.empezarEnHabitacion(habitacionActual, habitacionActual.posicionPJ())
+    }
+    method empezarEnHabitacion(unaHabitacion, posicion){
+        habitacionActual = unaHabitacion
+        position = posicion
+        direccion = abajo
+
+        self.desbloquearHabitacion(unaHabitacion)
+        juego.añadirVisual(self)
+    }
+// objetos guardables
+    method llaves() = llavesLista.size()
+
+    method tieneLlave(unaHab) = llavesLista.any({ll => ll.habitacion() == unaHab})
+    method usarLlave(unaHabitacion) {
+        if(self.tieneLlave(unaHabitacion)){
+            const llave = llavesLista.find({ll => ll.habitacion() == unaHabitacion})
+            llavesLista.remove(llave)
+            mensajeLlaveUsada.mostrar()
+        }
+    }
+    method sacarLlavesHabitacionActual(){
+        const llaves = llavesLista.filter({llave=> llave.habitacion() != habitacionActual})
+        llavesLista.clear()
+        llaves.forEach({llave => llavesLista.add(llave)})
+    }
+    method llavesLista(llave){
+        llavesLista.add(llave)
+    }
+    method sumarLlave(llave){
+        self.llavesLista(llave)
+        sonidos.llave()
+        mensajeLlave.mostrar()
+    }
 }

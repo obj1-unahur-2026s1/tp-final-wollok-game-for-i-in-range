@@ -3,4 +3,4 @@ import juego.*
 program asylum {
     juego.cargar()
     game.start()
-}   
+}

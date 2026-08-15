@@ -1,3 +1,4 @@
+import eventos.*
 object estadisticas {
     var property pasos = 0
     var property reiniciosHabitacion = 0
@@ -13,6 +14,7 @@ object estadisticas {
 
     method consumirCordura(cantidad) {
         corduraConsumida += cantidad
+        registroEventos.agregar("Perdiste " + cantidad.toString() + " puntos de cordura.")
     }
 
     method reiniciar() {

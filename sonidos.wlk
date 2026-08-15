@@ -22,12 +22,8 @@ object sonidos {
         self.reproducir("llave.wav")
     }
 
-    method pocionEncontrada() {
-        self.reproducir("pocionEncontrada.wav")
-    }
-
-    method pocionConsumida() {
-        self.reproducir("pocionConsumida.wav")
+    method objetoEncontrado(){
+        self.reproducir("burbuja.mp3")
     }
 
     method golpe() {
